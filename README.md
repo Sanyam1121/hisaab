@@ -14,5 +14,15 @@ A free khata (credit book) for shops, in English, हिंदी and ਪੰਜ�
 - Bill photos on entries (shrunk to about 150 KB each, up to 3 per entry), shown full size and shareable; backups include them
 - Printable shop QR poster for your counter, Undo after deleting
 - Optional PIN lock, backup and restore, installable, works offline
+- Hide amounts (eye button) when someone is looking at the screen
+- Credit limit per customer, with a warning before going over it
+- "Remind all" for overdue customers, one WhatsApp message after another
+- Repeat charges for milk, newspaper, tiffin or tuition: added every day or every month, with "Skip today"
+- Item list with prices, shown as quick buttons when adding an entry
+- Bills with items, quantity, rate and GST (CGST + SGST), numbered, saved as an image on the entry and shared on WhatsApp
+- Voice entry in English, Hindi or Punjabi: "Ramesh 500 diye doodh" fills in the form to check and save
+- A read-only hisaab link for each customer (`view.html`): their entries and a UPI pay button, packed into the link itself
+- Galla (daily cash book): opening cash, cash sales, expenses by type, cash in hand, and the month's sales minus expenses
+- Google Drive backup and two-phone sync (needs an OAuth client ID in `GCLIENT` in app.js)
 
-Nothing is uploaded: the khata lives on the phone. QR codes by Kazuhiko Arase's qrcode-generator (MIT).
+Nothing goes to any server of ours: the khata lives on the phone, and in your own Google Drive if you turn on sync. QR codes by Kazuhiko Arase's qrcode-generator (MIT).

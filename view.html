@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your hisaab</title>
+<meta name="theme-color" content="#8e1b1b">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--cover:#8e1b1b;--gold:#e9c46a;--ink:#1e3a8a;--text:#1d2433;--dim:#5d6575;--due:#b42318;--adv:#0f7a3d}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 Mukta,"Mukta Mahee",system-ui,sans-serif;color:var(--text);background:#fffdf8;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.cover{width:100%;background:linear-gradient(var(--cover),#7a1515);color:var(--gold);text-align:center;padding:18px 16px 46px}
+.cover small{display:block;color:#f3dfae}
+.cover h1{margin:4px 0 0;font-size:24px;line-height:1.2;overflow-wrap:anywhere}
+.card{background:#fff;border:1.5px solid #dfe3ea;border-radius:22px;margin:-32px 16px 16px;padding:20px;max-width:520px;width:calc(100% - 32px);box-shadow:0 14px 30px -18px #1e3a8a70}
+.who{color:var(--dim);margin:0}
+.who b{color:var(--text)}
+.amt{font-size:42px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:6px}
+.lbl{font-weight:700;margin:0 0 12px}
+.due{color:var(--due)}.adv{color:var(--adv)}
+.pay{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:18px;text-decoration:none;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--dim);text-align:left;font-weight:600;padding:6px 4px;border-bottom:1.5px solid #dfe3ea}
+td{padding:8px 4px;border-bottom:1px solid #eef0f4;vertical-align:top}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right;white-space:nowrap}
+td small{display:block;color:var(--dim);font-size:13.5px;overflow-wrap:anywhere;white-space:normal}
+.hint{color:var(--dim);font-size:14px;margin:14px 0 0}
+.bad{color:#b91c1c;font-weight:700}
+</style>
+</head>
+<body>
+<div class="cover"><small id="from">Your account at</small><h1 id="shop">—</h1></div>
+<div class="card" id="card"><p class="hint" id="wait">…</p></div>
+<script>
+'use strict';
+const W={from:['Your account at','आपका खाता','ਤੁਹਾਡਾ ਖਾਤਾ'],forN:['For','नाम','ਨਾਮ'],
+ due:['You need to pay','आपको देने हैं','ਤੁਸੀਂ ਦੇਣੇ ਹਨ'],adv:['Paid in advance','आपका एडवांस जमा है','ਤੁਹਾਡਾ ਐਡਵਾਂਸ ਜਮ੍ਹਾ ਹੈ'],clear:['All clear','सब चुकता','ਸਭ ਚੁਕਤਾ'],
+ sdue:['Shop needs to pay you','दुकान को आपको देने हैं','ਦੁਕਾਨ ਨੇ ਤੁਹਾਨੂੰ ਦੇਣੇ ਹਨ'],sadv:['You were paid in advance','आपको एडवांस मिल चुका है','ਤੁਹਾਨੂੰ ਐਡਵਾਂਸ ਮਿਲ ਚੁੱਕਾ ਹੈ'],
+ pay:['Pay now with UPI','अभी UPI से भुगतान करें','ਹੁਣੇ UPI ਨਾਲ ਭੁਗਤਾਨ ਕਰੋ'],date:['Date','तारीख़','ਤਾਰੀਖ਼'],
+ cr:['Credit','उधार','ਉਧਾਰ'],paid:['Paid','जमा','ਜਮ੍ਹਾ'],
+ asOf:['This is a copy of the shop\'s khata made on {d}. Entries after that are not shown here. Showing the last {n} entries.','यह दुकान के खाते की {d} की कॉपी है। उसके बाद की एंट्री यहाँ नहीं हैं। आख़िरी {n} एंट्री दिख रही हैं।','ਇਹ ਦੁਕਾਨ ਦੇ ਖਾਤੇ ਦੀ {d} ਦੀ ਕਾਪੀ ਹੈ। ਉਸ ਤੋਂ ਬਾਅਦ ਦੀਆਂ ਐਂਟਰੀਆਂ ਇੱਥੇ ਨਹੀਂ ਹਨ। ਆਖ਼ਰੀ {n} ਐਂਟਰੀਆਂ ਦਿਸ ਰਹੀਆਂ ਹਨ।'],
+ broken:['This link is incomplete. Ask the shop to send it again.','यह लिंक अधूरा है। दुकान से दोबारा भेजने को कहें।','ਇਹ ਲਿੰਕ ਅਧੂਰਾ ਹੈ। ਦੁਕਾਨ ਨੂੰ ਦੁਬਾਰਾ ਭੇਜਣ ਲਈ ਕਹੋ।']};
+let li=0;const T=(k,v)=>{let s=W[k][li]||W[k][0];for(const x in v||{})s=s.replace('{'+x+'}',v[x]);return s};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=p=>'₹'+(Math.abs(p)/100).toLocaleString('en-IN',{minimumFractionDigits:p%100?2:0,maximumFractionDigits:2});
+const fromB64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function decode(h){
+  const kind=h[0],bytes=fromB64(h.slice(1));
+  if(kind==='z'){const st=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(st).text())}
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+(async()=>{
+  const h=new URLSearchParams(location.hash.slice(1)).get('d')||'';
+  let d;try{d=await decode(h);if(!d||!Array.isArray(d.e)||typeof d.n!=='string')throw 0}catch(e){$('wait').className='bad';$('wait').textContent=T('broken');$('from').textContent=T('from');return}
+  li=Math.max(0,['en','hi','pa'].indexOf(d.l));document.documentElement.lang=['en','hi','pa'][li];
+  const loc=['en-IN','hi-IN','pa-IN'][li],fd=s=>new Date(s+'T12:00').toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'});
+  $('from').textContent=T('from');$('shop').textContent=String(d.s||'').slice(0,50);document.title=String(d.s||'Hisaab').slice(0,50);
+  const b=Number(d.b)||0,sup=d.k==='s',owe=sup?-b:b;
+  const cls=b===0?'':((b>0)!==sup?'due':'adv');
+  const lbl=b===0?T('clear'):sup?(b<0?T('sdue'):T('sadv')):(b>0?T('due'):T('adv'));
+  const okUpi=/^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,63}$/.test(d.u||'');
+  const payUrl=!sup&&owe>0&&okUpi?'pay.html#'+new URLSearchParams({pa:d.u,pn:String(d.s).slice(0,50),am:(owe/100).toFixed(2),tn:(String(d.s)+' – '+d.n).slice(0,60),l:['en','hi','pa'][li]}):'';
+  const rows=d.e.map(r=>'<tr><td>'+esc(fd(r[0]))+(r[3]?'<small>'+esc(String(r[3]).slice(0,80))+'</small>':'')+'</td><td class="due">'+(r[1]==='gave'?money(r[2]):'')+'</td><td class="adv">'+(r[1]==='got'?money(r[2]):'')+'</td></tr>').join('');
+  $('card').innerHTML='<p class="who">'+T('forN')+' <b>'+esc(d.n.slice(0,50))+'</b></p><div class="amt '+cls+'">'+money(b)+'</div><p class="lbl '+cls+'">'+lbl+'</p>'+
+    (payUrl?'<a class="pay" href="'+esc(payUrl)+'">'+T('pay')+'</a>':'')+
+    '<table><thead><tr><th>'+T('date')+'</th><th>'+(sup?T('paid'):T('cr'))+'</th><th>'+(sup?T('cr'):T('paid'))+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<p class="hint">'+esc(T('asOf',{d:fd(d.g),n:d.e.length}))+'</p>';
+})();
+</script>
+</body>
+</html>

@@ -152,14 +152,120 @@ close:['Close','बंद करें','ਬੰਦ ਕਰੋ'],
 removePhoto:['Remove photo','फ़ोटो हटाएँ','ਫ਼ੋਟੋ ਹਟਾਓ'],
 billPhoto:['Bill photo','बिल की फ़ोटो','ਬਿੱਲ ਦੀ ਫ਼ੋਟੋ'],
 backupSaved:['Backup saved ({size})','बैकअप सेव हो गया ({size})','ਬੈਕਅੱਪ ਸੇਵ ਹੋ ਗਿਆ ({size})'],
+hideAmt:['Hide amounts','रकम छुपाएँ','ਰਕਮ ਲੁਕਾਓ'],
+limit:['Credit limit (optional)','उधार की सीमा (ज़रूरी नहीं)','ਉਧਾਰ ਦੀ ਹੱਦ (ਜ਼ਰੂਰੀ ਨਹੀਂ)'],
+limitShort:['Limit','सीमा','ਹੱਦ'],
+overLimitQ:['This takes {name} to {amt}, over their limit of {lim}. Save anyway?','इससे {name} का बकाया {amt} हो जाएगा, जो {lim} की सीमा से ज़्यादा है। फिर भी सेव करें?','ਇਸ ਨਾਲ {name} ਦਾ ਬਕਾਇਆ {amt} ਹੋ ਜਾਵੇਗਾ, ਜੋ {lim} ਦੀ ਹੱਦ ਤੋਂ ਵੱਧ ਹੈ। ਫਿਰ ਵੀ ਸੇਵ ਕਰੋ?'],
+overLimit:['Over limit','सीमा से ज़्यादा','ਹੱਦ ਤੋਂ ਵੱਧ'],
+remindAll:['Remind all','सबको याद दिलाएँ','ਸਭ ਨੂੰ ਯਾਦ ਕਰਾਓ'],
+nOfM:['{n} of {m}','{m} में से {n}','{m} ਵਿੱਚੋਂ {n}'],
+sendNext:['Send on WhatsApp','WhatsApp पर भेजें','WhatsApp ਤੇ ਭੇਜੋ'],
+skip:['Skip','छोड़ें','ਛੱਡੋ'],
+stop:['Stop','रोकें','ਰੋਕੋ'],
+allSent:['All reminders done','सारे रिमाइंडर हो गए','ਸਾਰੇ ਰਿਮਾਈਂਡਰ ਹੋ ਗਏ'],
+noPhonesDue:['None of the overdue customers has a mobile number saved.','किसी भी बकाया ग्राहक का मोबाइल नंबर सेव नहीं है।','ਕਿਸੇ ਵੀ ਬਕਾਇਆ ਗਾਹਕ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ ਸੇਵ ਨਹੀਂ ਹੈ।'],
+repeat:['🔁 Repeat charge','🔁 रोज़/हर महीने का खर्च','🔁 ਰੋਜ਼/ਹਰ ਮਹੀਨੇ ਦਾ ਖਰਚਾ'],
+repeatTitle:['Charge automatically','अपने आप जोड़ें','ਆਪਣੇ ਆਪ ਜੋੜੋ'],
+repeatHint:['For milk, newspaper, tiffin or tuition: the amount is added on its own.','दूध, अख़बार, टिफ़िन या ट्यूशन के लिए: रकम अपने आप जुड़ जाएगी।','ਦੁੱਧ, ਅਖ਼ਬਾਰ, ਟਿਫ਼ਿਨ ਜਾਂ ਟਿਊਸ਼ਨ ਲਈ: ਰਕਮ ਆਪਣੇ ਆਪ ਜੁੜ ਜਾਵੇਗੀ।'],
+everyDay:['Every day','रोज़','ਰੋਜ਼'],
+everyMonth:['Every month','हर महीने','ਹਰ ਮਹੀਨੇ'],
+onDay:['on day {d}','{d} तारीख़ को','{d} ਤਾਰੀਖ਼ ਨੂੰ'],
+startFrom:['Starting from','कब से','ਕਦੋਂ ਤੋਂ'],
+skipToday:['Skip today','आज छोड़ें','ਅੱਜ ਛੱਡੋ'],
+skipped:['Today skipped','आज छोड़ दिया','ਅੱਜ ਛੱਡ ਦਿੱਤਾ'],
+unskip:['Undo skip','वापस जोड़ें','ਵਾਪਸ ਜੋੜੋ'],
+stopRepeat:['Stop repeating?','रोकना है?','ਰੋਕਣਾ ਹੈ?'],
+repeatSince:['since {d}','{d} से','{d} ਤੋਂ'],
+items:['Item list','सामान की लिस्ट','ਸਮਾਨ ਦੀ ਲਿਸਟ'],
+itemsHint:['Things you sell often, with their price. They show as quick buttons when adding an entry or a bill.','जो चीज़ें अक्सर बेचते हैं, उनके दाम के साथ। एंट्री या बिल बनाते समय ये बटन बनकर दिखेंगी।','ਜੋ ਚੀਜ਼ਾਂ ਅਕਸਰ ਵੇਚਦੇ ਹੋ, ਉਹਨਾਂ ਦੇ ਭਾਅ ਨਾਲ। ਐਂਟਰੀ ਜਾਂ ਬਿੱਲ ਬਣਾਉਂਦੇ ਸਮੇਂ ਇਹ ਬਟਨ ਬਣ ਕੇ ਦਿਸਣਗੀਆਂ।'],
+itemName:['Item','सामान','ਸਮਾਨ'],
+price:['Price','दाम','ਭਾਅ'],
+addItem:['Add item','सामान जोड़ें','ਸਮਾਨ ਜੋੜੋ'],
+noItems:['No items yet.','अभी कोई सामान नहीं।','ਅਜੇ ਕੋਈ ਸਮਾਨ ਨਹੀਂ।'],
+makeBill:['🧾 Make bill','🧾 बिल बनाएँ','🧾 ਬਿੱਲ ਬਣਾਓ'],
+bill:['Bill','बिल','ਬਿੱਲ'],
+qty:['Qty','मात्रा','ਮਾਤਰਾ'],
+rate:['Rate','रेट','ਰੇਟ'],
+addLine:['+ Add line','+ लाइन जोड़ें','+ ਲਾਈਨ ਜੋੜੋ'],
+gst:['GST','GST','GST'],
+noGst:['No GST','GST नहीं','GST ਨਹੀਂ'],
+subtotal:['Subtotal','कुल','ਕੁੱਲ'],
+gstin:['GSTIN (optional, printed on bills)','GSTIN (ज़रूरी नहीं, बिल पर छपेगा)','GSTIN (ਜ਼ਰੂਰੀ ਨਹੀਂ, ਬਿੱਲ ਤੇ ਛਪੇਗਾ)'],
+billPaid:['Paid now (cash or UPI)','अभी पैसे मिल गए','ਹੁਣੇ ਪੈਸੇ ਮਿਲ ਗਏ'],
+billOnCredit:['Add to khata (udhaar)','खाते में जोड़ें (उधार)','ਖਾਤੇ ਵਿੱਚ ਜੋੜੋ (ਉਧਾਰ)'],
+saveBill:['Save bill','बिल सेव करें','ਬਿੱਲ ਸੇਵ ਕਰੋ'],
+shareBill:['Share bill','बिल भेजें','ਬਿੱਲ ਭੇਜੋ'],
+billSaved:['Bill {n} saved','बिल {n} सेव हो गया','ਬਿੱਲ {n} ਸੇਵ ਹੋ ਗਿਆ'],
+needLine:['Add at least one item with a rate','कम से कम एक सामान और रेट डालें','ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸਮਾਨ ਅਤੇ ਰੇਟ ਪਾਓ'],
+billMsg:['Bill {n} from {shop}: {amt}. Thank you!','{shop} का बिल {n}: {amt}। धन्यवाद!','{shop} ਦਾ ਬਿੱਲ {n}: {amt}। ਧੰਨਵਾਦ!'],
+thanks:['Thank you, visit again','धन्यवाद, फिर आइए','ਧੰਨਵਾਦ, ਫਿਰ ਆਇਓ'],
+voice:['🎤 Speak','🎤 बोलें','🎤 ਬੋਲੋ'],
+voiceHint:['Say it like: "Ramesh 500 diye doodh" or "Ramesh se 300 mile"','ऐसे बोलें: "रमेश 500 दिए दूध" या "रमेश से 300 मिले"','ਇੰਝ ਬੋਲੋ: "ਰਮੇਸ਼ 500 ਦਿੱਤੇ ਦੁੱਧ" ਜਾਂ "ਰਮੇਸ਼ ਤੋਂ 300 ਮਿਲੇ"'],
+listening:['Listening…','सुन रहे हैं…','ਸੁਣ ਰਹੇ ਹਾਂ…'],
+heard:['Heard: "{t}"','सुना: "{t}"','ਸੁਣਿਆ: "{t}"'],
+noVoice:['Voice typing does not work in this browser. Try Chrome.','इस ब्राउज़र में आवाज़ से लिखना नहीं चलता। Chrome आज़माएँ।','ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਆਵਾਜ਼ ਨਾਲ ਲਿਖਣਾ ਨਹੀਂ ਚਲਦਾ। Chrome ਵਰਤੋ।'],
+voiceNoAmt:['No amount heard. Try again and say the number clearly.','रकम सुनाई नहीं दी। दोबारा साफ़ बोलें।','ਰਕਮ ਸੁਣਾਈ ਨਹੀਂ ਦਿੱਤੀ। ਦੁਬਾਰਾ ਸਾਫ਼ ਬੋਲੋ।'],
+voiceNoName:['Which customer? Name not found: "{t}"','कौन सा ग्राहक? नाम नहीं मिला: "{t}"','ਕਿਹੜਾ ਗਾਹਕ? ਨਾਮ ਨਹੀਂ ਲੱਭਿਆ: "{t}"'],
+more:['More ⋯','और ⋯','ਹੋਰ ⋯'],
+shareLink:['🔗 Send hisaab link','🔗 हिसाब का लिंक भेजें','🔗 ਹਿਸਾਬ ਦਾ ਲਿੰਕ ਭੇਜੋ'],
+linkHint:['Your customer can open this link to see their entries and pay. It is a copy of today\'s hisaab: it does not change later, and nothing is stored on any server.','ग्राहक यह लिंक खोलकर अपनी एंट्री देख सकता है और भुगतान कर सकता है। यह आज के हिसाब की कॉपी है: बाद में नहीं बदलती, और कहीं सर्वर पर कुछ नहीं जाता।','ਗਾਹਕ ਇਹ ਲਿੰਕ ਖੋਲ੍ਹ ਕੇ ਆਪਣੀਆਂ ਐਂਟਰੀਆਂ ਵੇਖ ਸਕਦਾ ਹੈ ਅਤੇ ਭੁਗਤਾਨ ਕਰ ਸਕਦਾ ਹੈ। ਇਹ ਅੱਜ ਦੇ ਹਿਸਾਬ ਦੀ ਕਾਪੀ ਹੈ: ਬਾਅਦ ਵਿੱਚ ਨਹੀਂ ਬਦਲਦੀ, ਅਤੇ ਕਿਸੇ ਸਰਵਰ ਤੇ ਕੁਝ ਨਹੀਂ ਜਾਂਦਾ।'],
+linkMsg:['{name}, here is your hisaab at {shop}: {link}','{name} जी, {shop} में आपका हिसाब: {link}','{name} ਜੀ, {shop} ਵਿੱਚ ਤੁਹਾਡਾ ਹਿਸਾਬ: {link}'],
+copyLink:['Copy link','लिंक कॉपी करें','ਲਿੰਕ ਕਾਪੀ ਕਰੋ'],
+copied:['Copied','कॉपी हो गया','ਕਾਪੀ ਹੋ ਗਿਆ'],
+cash:['Galla (cash book)','गल्ला (रोकड़ बही)','ਗੱਲਾ (ਰੋਕੜ ਵਹੀ)'],
+cashIn:['Cash sale','नकद बिक्री','ਨਕਦ ਵਿਕਰੀ'],
+cashOut:['Expense','खर्च','ਖਰਚਾ'],
+opening:['Opening cash','शुरू का कैश','ਸ਼ੁਰੂ ਦਾ ਕੈਸ਼'],
+inHand:['Cash in hand','गल्ले में कैश','ਗੱਲੇ ਵਿੱਚ ਕੈਸ਼'],
+salesToday:['Sales','बिक्री','ਵਿਕਰੀ'],
+expToday:['Expenses','खर्च','ਖਰਚੇ'],
+khataIn:['Khata payments received','खाते से मिले पैसे','ਖਾਤੇ ਤੋਂ ਮਿਲੇ ਪੈਸੇ'],
+khataInHint:['Count it in the galla only if it came in cash: use "Cash sale" with a note.','गल्ले में तभी जोड़ें जब नकद मिला हो: नोट के साथ "नकद बिक्री" डालें।','ਗੱਲੇ ਵਿੱਚ ਤਾਂ ਹੀ ਜੋੜੋ ਜੇ ਨਕਦ ਮਿਲਿਆ ਹੋਵੇ: ਨੋਟ ਨਾਲ "ਨਕਦ ਵਿਕਰੀ" ਪਾਓ।'],
+thisMonth:['This month','इस महीने','ਇਸ ਮਹੀਨੇ'],
+profit:['Sales minus expenses','बिक्री में से खर्च घटाकर','ਵਿਕਰੀ ਵਿੱਚੋਂ ਖਰਚਾ ਘਟਾ ਕੇ'],
+noCash:['Nothing in the galla for this day. Add a cash sale or an expense.','इस दिन गल्ले में कुछ नहीं। नकद बिक्री या खर्च जोड़ें।','ਇਸ ਦਿਨ ਗੱਲੇ ਵਿੱਚ ਕੁਝ ਨਹੀਂ। ਨਕਦ ਵਿਕਰੀ ਜਾਂ ਖਰਚਾ ਜੋੜੋ।'],
+catGoods:['Stock purchase','माल ख़रीद','ਮਾਲ ਖ਼ਰੀਦ'],catRent:['Rent','किराया','ਕਿਰਾਇਆ'],catSalary:['Salary','तनख़्वाह','ਤਨਖ਼ਾਹ'],catBill:['Electricity / bills','बिजली / बिल','ਬਿਜਲੀ / ਬਿੱਲ'],catHome:['Taken home','घर ले गए','ਘਰ ਲੈ ਗਏ'],catOther:['Other','अन्य','ਹੋਰ'],
+category:['Type','किस बात का','ਕਿਸ ਚੀਜ਼ ਦਾ'],
+setOpening:['Set opening cash','शुरू का कैश डालें','ਸ਼ੁਰੂ ਦਾ ਕੈਸ਼ ਪਾਓ'],
+openingHint:['Count the cash in the galla once. After that the app carries it forward every day.','एक बार गल्ले का कैश गिनकर डालें। उसके बाद ऐप रोज़ आगे ले जाएगा।','ਇੱਕ ਵਾਰ ਗੱਲੇ ਦਾ ਕੈਸ਼ ਗਿਣ ਕੇ ਪਾਓ। ਉਸ ਤੋਂ ਬਾਅਦ ਐਪ ਰੋਜ਼ ਅੱਗੇ ਲੈ ਜਾਵੇਗੀ।'],
+drive:['Google Drive','Google Drive','Google Drive'],
+driveHint:['Keeps a copy of the khata in your Google Drive and joins it with your other phone. Sign in with the same Google account on both phones. Bill photos stay on the phone they were taken on.','खाते की कॉपी आपके Google Drive में रखता है और दूसरे फ़ोन से जोड़ता है। दोनों फ़ोन पर एक ही Google खाते से साइन इन करें। बिल की फ़ोटो उसी फ़ोन पर रहती हैं जिस पर ली गईं।','ਖਾਤੇ ਦੀ ਕਾਪੀ ਤੁਹਾਡੇ Google Drive ਵਿੱਚ ਰੱਖਦਾ ਹੈ ਅਤੇ ਦੂਜੇ ਫ਼ੋਨ ਨਾਲ ਜੋੜਦਾ ਹੈ। ਦੋਵਾਂ ਫ਼ੋਨਾਂ ਤੇ ਇੱਕੋ Google ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ। ਬਿੱਲ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਉਸੇ ਫ਼ੋਨ ਤੇ ਰਹਿੰਦੀਆਂ ਹਨ ਜਿਸ ਤੇ ਲਈਆਂ ਗਈਆਂ।'],
+driveOn:['Connect Google Drive','Google Drive जोड़ें','Google Drive ਜੋੜੋ'],
+driveOff:['Disconnect','हटाएँ','ਹਟਾਓ'],
+driveNow:['Sync now','अभी सिंक करें','ਹੁਣੇ ਸਿੰਕ ਕਰੋ'],
+driveSetup:['Drive sync is not set up for this site yet.','इस साइट के लिए Drive सिंक अभी चालू नहीं है।','ਇਸ ਸਾਈਟ ਲਈ Drive ਸਿੰਕ ਅਜੇ ਚਾਲੂ ਨਹੀਂ ਹੈ।'],
+synced:['☁ Synced {t}','☁ सिंक हुआ {t}','☁ ਸਿੰਕ ਹੋਇਆ {t}'],
+syncing:['☁ Syncing…','☁ सिंक हो रहा है…','☁ ਸਿੰਕ ਹੋ ਰਿਹਾ ਹੈ…'],
+syncTap:['☁ Tap to sync','☁ सिंक के लिए दबाएँ','☁ ਸਿੰਕ ਲਈ ਦਬਾਓ'],
+syncFail:['Could not reach Google Drive. Your entries are safe on this phone; try again when online.','Google Drive से जुड़ नहीं पाए। एंट्री इस फ़ोन पर सुरक्षित हैं; इंटरनेट आने पर दोबारा करें।','Google Drive ਨਾਲ ਜੁੜ ਨਹੀਂ ਸਕੇ। ਐਂਟਰੀਆਂ ਇਸ ਫ਼ੋਨ ਤੇ ਸੁਰੱਖਿਅਤ ਹਨ; ਇੰਟਰਨੈੱਟ ਆਉਣ ਤੇ ਦੁਬਾਰਾ ਕਰੋ।'],
+justNow:['just now','अभी','ਹੁਣੇ'],
+minsAgo:['{n} min ago','{n} मिनट पहले','{n} ਮਿੰਟ ਪਹਿਲਾਂ'],
 supMsg:['Namaste {name} ji, this is {shop}. Our account with you:\n{lines}\nBalance: {bal}','नमस्ते {name} जी, {shop} से। आपके साथ हमारा हिसाब:\n{lines}\nबाकी: {bal}','ਸਤ ਸ੍ਰੀ ਅਕਾਲ {name} ਜੀ, {shop} ਤੋਂ। ਤੁਹਾਡੇ ਨਾਲ ਸਾਡਾ ਹਿਸਾਬ:\n{lines}\nਬਾਕੀ: {bal}']
 };
 const LANGS=[['en','English'],['hi','हिंदी'],['pa','ਪੰਜਾਬੀ']];
 
 /* ---------- data ---------- */
-const DEF={v:1,lang:'en',shop:null,custs:[],ents:[],lastBackup:0,pin:null};
+const DEF={v:1,lang:'en',shop:null,custs:[],ents:[],recs:[],cash:[],items:[],dels:{},billNo:0,lastBackup:0,pin:null};
 let D;try{D=Object.assign({},DEF,JSON.parse(localStorage.getItem('hisaab')||'{}'))}catch(e){D=structuredClone(DEF)}
-function save(){try{localStorage.setItem('hisaab',JSON.stringify(D))}catch(e){toast('Phone storage is full. Save a backup now.')}}
+const LISTS=['custs','ents','recs','cash','items'];
+function fixShape(){LISTS.forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});if(!D.dels||typeof D.dels!=='object')D.dels={}}
+fixShape();
+// Every save notes which records changed (u = when) and which were deleted, so two phones can be merged later.
+let sigs=null;
+function track(mark){
+  const now=Date.now(),cur=new Map();
+  for(const k of LISTS)for(const r of D[k]){
+    const {u,...rest}=r,key=k+':'+r.id,sig=JSON.stringify(rest);cur.set(key,sig);
+    if(mark&&sigs&&sigs.get(key)!==sig)r.u=now;
+    if(!r.u)r.u=r.at||r.created||now;
+    if(D.dels[r.id])delete D.dels[r.id];
+  }
+  if(mark&&sigs)for(const key of sigs.keys())if(!cur.has(key))D.dels[key.split(':')[1]]=now;
+  for(const [id,t] of Object.entries(D.dels))if(now-t>180*864e5)delete D.dels[id];
+  sigs=cur;
+}
+track(false);
+function save(){track(true);try{localStorage.setItem('hisaab',JSON.stringify(D))}catch(e){toast('Phone storage is full. Save a backup now.')}if(typeof driveSoon==='function')driveSoon()}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const L=()=>Math.max(0,LANGS.findIndex(l=>l[0]===D.lang));
 function T(k,vars){let s=(W[k]||[k])[L()]||W[k][0];if(vars)for(const [a,b] of Object.entries(vars))s=s.split('{'+a+'}').join(b);return s}
@@ -225,6 +331,371 @@ async function viewPhoto(id,title){
   v.querySelector('[data-a=close]').focus();
 }
 
+/* ---------- repeat charges (milk, newspaper, tiffin, tuition) ---------- */
+const lastDayOf=(y,m)=>new Date(y,m+1,0).getDate();
+function recDue(r,iso){
+  if(r.freq==='month'){const d=new Date(iso+'T12:00');return d.getDate()===Math.min(r.dom,lastDayOf(d.getFullYear(),d.getMonth()))}
+  return true;
+}
+function runRecs(){
+  const today=todayISO();let added=0;
+  for(const r of D.recs){
+    if(r.stopped||!D.custs.some(c=>c.id===r.cid))continue;
+    let d=r.last?new Date(r.last+'T12:00'):new Date(r.start+'T12:00');if(r.last)d.setDate(d.getDate()+1);
+    let guard=0;
+    while(localISO(d)<=today&&guard++<400){
+      const iso=localISO(d);
+      if(recDue(r,iso)&&!(r.skips||[]).includes(iso)&&!D.ents.some(e=>e.rid===r.id&&e.date===iso)){
+        D.ents.push({id:uid(),cid:r.cid,t:r.t,amt:r.amt,note:r.note,date:iso,at:Date.now(),rid:r.id});added++;
+      }
+      r.last=iso;d.setDate(d.getDate()+1);
+    }
+  }
+  if(added)save();
+  return added;
+}
+function recCard(c){
+  const rs=D.recs.filter(r=>r.cid===c.id&&!r.stopped);
+  return rs.map(r=>{
+    const today=todayISO(),skippedToday=(r.skips||[]).includes(today);
+    return '<div class="rec">🔁 <b>'+esc(r.note||T('repeatTitle'))+'</b> · '+rupees(r.amt)+' '+(r.freq==='month'?T('everyMonth').toLowerCase()+' '+T('onDay',{d:r.dom}):T('everyDay').toLowerCase())+' <small>'+T('repeatSince',{d:fmtDate(r.start)})+'</small>'+
+      '<div class="row">'+(r.freq==='day'?'<button class="link" data-rskip="'+r.id+'">'+(skippedToday?T('unskip'):T('skipToday'))+'</button>':'')+'<button class="link" data-redit="'+r.id+'">'+T('change')+'</button><button class="link" data-rstop="'+r.id+'">'+T('stop')+'</button></div></div>';
+  }).join('');
+}
+function recForm(c,r){
+  const k=kindOf(c),today=todayISO();
+  sheet('<h2>'+T('repeatTitle')+' · '+esc(c.name)+'</h2><p class="hint">'+T('repeatHint')+'</p>'+
+    '<label for="rAmt">'+T('amount')+'</label><div class="amtwrap"><span>₹</span><input id="rAmt" class="amtin" type="text" inputmode="decimal" value="'+(r?plain(r.amt).replace(/,/g,''):'')+'"></div>'+
+    '<label for="rNote">'+T('note').split('(')[0].trim()+'</label><input id="rNote" maxlength="60" placeholder="1 L milk" value="'+esc(r?r.note:'')+'">'+
+    '<label>'+T('repeatTitle')+'</label><div class="seg" id="rFreq"><button data-f="day">'+T('everyDay')+'</button><button data-f="month">'+T('everyMonth')+'</button></div>'+
+    '<label for="rStart">'+T('startFrom')+'</label><input id="rStart" type="date" max="'+today+'" min="'+localISO(new Date(Date.now()-62*864e5))+'" value="'+(r?r.start:today)+'">'+
+    '<div class="row" style="margin-top:16px"><span style="flex:1"></span><button class="btn ghost" id="rNo">'+T('cancel')+'</button><button class="btn" id="rOk">'+T('save')+'</button></div>',()=>{
+      let f=r?r.freq:'day';const seg=()=>$('rFreq').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));seg();
+      $('rFreq').onclick=e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;seg()}};
+      $('rNo').onclick=closeSheet;
+      $('rOk').onclick=()=>{
+        const amt=Math.round(safeCalc($('rAmt').value)*100);if(!(amt>0))return toast(T('enterAmount'));
+        const start=$('rStart').value||today,note=$('rNote').value.trim().slice(0,60);
+        if(r){
+          // a new amount applies from today on: close the old one and start a fresh one
+          if(r.amt!==amt||r.freq!==f){r.stopped=true;D.recs.push({id:uid(),cid:c.id,t:r.t,amt,note,freq:f,dom:new Date(today+'T12:00').getDate(),start:today,last:r.last&&r.last>=today?today:null,skips:[]})}
+          else{r.note=note}
+        }else D.recs.push({id:uid(),cid:c.id,t:k==='s'?'got':'gave',amt,note,freq:f,dom:new Date(start+'T12:00').getDate(),start,last:null,skips:[]});
+        save();runRecs();closeSheet();route();toast(T('saved'));
+      };
+    });
+}
+
+/* ---------- item list, bills, voice ---------- */
+function itemChips(){
+  if(!D.items.length)return '';
+  return '<div class="chips" id="chips">'+D.items.map(it=>'<button type="button" data-it="'+it.id+'">'+esc(it.name)+' <small>'+rupees(it.price)+'</small></button>').join('')+'</div>';
+}
+function itemsSheet(){
+  const draw=()=>{$('itList').innerHTML=D.items.length?D.items.map(it=>'<li><span>'+esc(it.name)+'</span><b>'+rupees(it.price)+'</b><button class="link" data-del="'+it.id+'" aria-label="'+esc(T('del'))+' '+esc(it.name)+'">✕</button></li>').join(''):'<li class="hint">'+T('noItems')+'</li>'};
+  sheet('<h2>'+T('items')+'</h2><p class="hint">'+T('itemsHint')+'</p><ul class="itlist" id="itList"></ul>'+
+    '<div class="itadd"><input id="itName" maxlength="30" placeholder="'+esc(T('itemName'))+'" aria-label="'+esc(T('itemName'))+'"><div class="amtwrap sm"><span>₹</span><input id="itPrice" inputmode="decimal" placeholder="'+esc(T('price'))+'" aria-label="'+esc(T('price'))+'"></div><button class="btn" id="itAdd">'+T('addItem')+'</button></div>'+
+    '<div class="row" style="margin-top:14px"><span style="flex:1"></span><button class="btn ghost" id="itDone">'+T('done')+'</button></div>',()=>{
+      draw();
+      const add=()=>{
+        const n=$('itName').value.trim().slice(0,30),p=Math.round(safeCalc($('itPrice').value)*100);
+        if(!n)return toast(T('needName'));if(!(p>0))return toast(T('enterAmount'));
+        const ex=D.items.find(x=>x.name.toLowerCase()===n.toLowerCase());if(ex)ex.price=p;else D.items.push({id:uid(),name:n,price:p});
+        save();$('itName').value=$('itPrice').value='';$('itName').focus();draw();
+      };
+      $('itAdd').onclick=add;$('itPrice').onkeydown=e=>{if(e.key==='Enter')add()};
+      $('itList').onclick=e=>{const id=e.target.dataset.del;if(id){D.items=D.items.filter(x=>x.id!==id);save();draw()}};
+      $('itDone').onclick=closeSheet;
+    });
+}
+function billCalc(lines,gst){
+  const sub=lines.reduce((a,l)=>a+Math.round(l.qty*l.rate),0),tax=Math.round(sub*gst/100);
+  return {sub,tax,total:sub+tax};
+}
+function billCanvas(b,c){
+  const W=720,lh=44,H=360+b.lines.length*lh+(b.gst?lh*2:0)+(D.shop.gstin?30:0);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#0f5132';x.fillRect(0,0,W,10);
+  x.fillStyle='#14211b';x.textBaseline='alphabetic';
+  const F=(w,s)=>x.font=w+' '+s+'px system-ui,"Noto Sans",sans-serif';
+  F('800',34);x.fillText(D.shop.name,36,66);
+  let y=98;F('400',20);x.fillStyle='#5b6b63';
+  if(D.shop.gstin){x.fillText('GSTIN '+D.shop.gstin,36,y);y+=30}
+  x.fillText(T('bill')+' #'+b.no+'   ·   '+new Date(b.date+'T12:00').toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'}),36,y);
+  y+=32;x.fillStyle='#14211b';F('600',22);x.fillText(c.name,36,y);
+  y+=26;x.strokeStyle='#d5ddd8';x.lineWidth=2;x.beginPath();x.moveTo(36,y);x.lineTo(W-36,y);x.stroke();
+  y+=34;F('700',18);x.fillStyle='#5b6b63';x.fillText(T('itemName'),36,y);x.textAlign='right';x.fillText(T('qty'),430,y);x.fillText(T('rate'),560,y);x.fillText('₹',W-36,y);x.textAlign='left';
+  F('400',22);x.fillStyle='#14211b';
+  for(const l of b.lines){y+=lh;let n=l.name;while(x.measureText(n).width>300&&n.length>3)n=n.slice(0,-2);if(n!==l.name)n+='…';x.fillText(n,36,y);x.textAlign='right';x.fillText(String(l.qty),430,y);x.fillText(money(l.rate),560,y);x.fillText(money(Math.round(l.qty*l.rate)),W-36,y);x.textAlign='left'}
+  const t=billCalc(b.lines,b.gst);
+  y+=24;x.beginPath();x.moveTo(36,y);x.lineTo(W-36,y);x.stroke();
+  const row=(a,v,bold)=>{y+=lh;F(bold?'800':'400',bold?28:22);x.fillText(a,330,y);x.textAlign='right';x.fillText(v,W-36,y);x.textAlign='left'};
+  if(b.gst){row(T('subtotal'),rupees(t.sub));row('CGST '+(b.gst/2)+'% + SGST '+(b.gst/2)+'%',rupees(t.tax))}
+  row(T('total'),rupees(t.total),true);
+  y+=46;F('400',18);x.fillStyle='#5b6b63';x.fillText(T('thanks')+' 🙏',36,y);
+  return cv;
+}
+function billForm(c){
+  const k=kindOf(c),dl='<datalist id="itDl">'+D.items.map(it=>'<option value="'+esc(it.name)+'">').join('')+'</datalist>';
+  const lineRow=(l)=>'<div class="bline"><input class="bn" list="itDl" maxlength="40" placeholder="'+esc(T('itemName'))+'" aria-label="'+esc(T('itemName'))+'" value="'+esc(l?l.name:'')+'"><input class="bq" inputmode="decimal" aria-label="'+esc(T('qty'))+'" value="'+(l?l.qty:1)+'"><input class="br" inputmode="decimal" placeholder="'+esc(T('rate'))+'" aria-label="'+esc(T('rate'))+'" value="'+(l&&l.rate?money(l.rate).replace(/,/g,''):'')+'"><button type="button" class="link brm" aria-label="'+esc(T('del'))+'">✕</button></div>';
+  sheet('<h2>'+T('bill')+' #'+(D.billNo+1)+' · '+esc(c.name)+'</h2>'+dl+itemChips()+
+    '<div class="bhead"><span>'+T('itemName')+'</span><span>'+T('qty')+'</span><span>'+T('rate')+' ₹</span><span></span></div><div id="bLines">'+lineRow()+'</div>'+
+    '<button type="button" class="link" id="bAdd">'+T('addLine')+'</button>'+
+    '<label>'+T('gst')+'</label><div class="seg" id="bGst">'+[0,5,12,18,28].map(g=>'<button data-g="'+g+'">'+(g?g+'%':T('noGst'))+'</button>').join('')+'</div>'+
+    '<div class="btot" id="bTot"></div>'+
+    (k==='c'?'<div class="seg" id="bPay"><button data-p="credit" class="on">'+T('billOnCredit')+'</button><button data-p="paid">'+T('billPaid')+'</button></div>':'')+
+    '<div class="row" style="margin-top:14px"><span style="flex:1"></span><button class="btn ghost" id="bNo">'+T('cancel')+'</button><button class="btn" id="bOk">'+T('saveBill')+'</button></div>',()=>{
+      let gst=Number(localStorage.getItem('hisaab-gst')||0),pay='credit';
+      const lines=()=>[...$('bLines').querySelectorAll('.bline')].map(r=>({name:r.querySelector('.bn').value.trim().slice(0,40),qty:Math.max(0,Number(r.querySelector('.bq').value.replace(',','.'))||0),rate:Math.round(safeCalc(r.querySelector('.br').value)*100)||0})).filter(l=>l.name||l.rate);
+      const tot=()=>{const t=billCalc(lines().filter(l=>l.qty&&l.rate),gst);$('bTot').innerHTML=(gst?'<span>'+T('subtotal')+' '+rupees(t.sub)+' + '+T('gst')+' '+rupees(t.tax)+'</span>':'')+'<b>'+T('total')+' '+rupees(t.total)+'</b>'};
+      const seg=()=>$('bGst').querySelectorAll('button').forEach(b=>b.classList.toggle('on',Number(b.dataset.g)===gst));seg();tot();
+      $('bGst').onclick=e=>{const b=e.target.closest('[data-g]');if(b){gst=Number(b.dataset.g);localStorage.setItem('hisaab-gst',gst);seg();tot()}};
+      if($('bPay'))$('bPay').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pay=b.dataset.p;$('bPay').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}};
+      const box=$('bLines');
+      box.oninput=e=>{
+        if(e.target.classList.contains('bn')){const it=D.items.find(x=>x.name.toLowerCase()===e.target.value.trim().toLowerCase());const r=e.target.parentNode.querySelector('.br');if(it&&!r.value)r.value=money(it.price).replace(/,/g,'')}
+        tot();
+      };
+      box.onclick=e=>{if(e.target.classList.contains('brm')){if(box.children.length>1)e.target.parentNode.remove();else e.target.parentNode.querySelectorAll('input').forEach((i,n)=>i.value=n===1?'1':'');tot()}};
+      $('bAdd').onclick=()=>{box.insertAdjacentHTML('beforeend',lineRow());box.lastElementChild.querySelector('.bn').focus()};
+      if($('chips'))$('chips').onclick=e=>{
+        const b=e.target.closest('[data-it]');if(!b)return;const it=D.items.find(x=>x.id===b.dataset.it);
+        const same=[...box.querySelectorAll('.bline')].find(r=>r.querySelector('.bn').value.trim().toLowerCase()===it.name.toLowerCase());
+        if(same){const q=same.querySelector('.bq');q.value=(Number(q.value)||0)+1}
+        else{let r=[...box.querySelectorAll('.bline')].find(r=>!r.querySelector('.bn').value.trim()&&!r.querySelector('.br').value.trim());if(!r){box.insertAdjacentHTML('beforeend',lineRow());r=box.lastElementChild}
+          r.querySelector('.bn').value=it.name;r.querySelector('.bq').value=1;r.querySelector('.br').value=money(it.price).replace(/,/g,'')}
+        tot();
+      };
+      $('bNo').onclick=closeSheet;
+      $('bOk').onclick=async()=>{
+        const ls=lines().filter(l=>l.qty&&l.rate);if(!ls.length)return toast(T('needLine'));
+        const t=billCalc(ls,gst);if(!(t.total>0)||t.total>1e11)return toast(T('enterAmount'));
+        const no=D.billNo+1,date=todayISO(),b={no,date,lines:ls,gst};
+        if(k==='c'&&pay==='credit'&&c.limit){const after=balance(c.id)+t.total;if(after>c.limit&&!confirm(T('overLimitQ',{name:c.name,amt:rupees(after),lim:rupees(c.limit)})))return}
+        const blob=await new Promise(r=>billCanvas(b,c).toBlob(r,'image/jpeg',0.86));
+        const pid='p'+uid();try{await photoPut(pid,blob)}catch(e){}
+        const t1=k==='s'?'got':'gave',note=(T('bill')+' #'+no+': '+ls.map(l=>l.name).filter(Boolean).join(', ')).slice(0,80);
+        D.billNo=no;
+        D.ents.push({id:uid(),cid:c.id,t:t1,amt:t.total,note,date,at:Date.now(),ph:[pid],bill:b});
+        if(k==='c'&&pay==='paid')D.ents.push({id:uid(),cid:c.id,t:'got',amt:t.total,note:T('bill')+' #'+no,date,at:Date.now()+1});
+        save();route();
+        sheet('<h2>'+T('billSaved',{n:'#'+no})+'</h2><img class="billimg" alt="'+esc(T('bill'))+' #'+no+'" src="'+URL.createObjectURL(blob)+'">'+
+          '<div class="row" style="margin-top:12px"><span style="flex:1"></span><button class="btn ghost" id="bDone">'+T('done')+'</button><button class="btn wa" id="bShare">'+T('shareBill')+'</button></div>',()=>{
+            $('bDone').onclick=closeSheet;
+            $('bShare').onclick=async()=>{
+              const text=T('billMsg',{n:'#'+no,shop:D.shop.name,amt:rupees(t.total)});
+              const file=new File([blob],'bill-'+no+'.jpg',{type:'image/jpeg'});
+              if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return}catch(e){if(e.name==='AbortError')return}}
+              window.open((c.phone?'https://wa.me/91'+c.phone:'https://wa.me/')+'?text='+encodeURIComponent(text),'_blank','noopener');
+              const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bill-'+no+'.jpg';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);
+            };
+          });
+      };
+    });
+}
+// voice: "Ramesh 500 diye doodh" -> opens the entry form filled in, to check and save
+const DIGITS={'०':0,'१':1,'२':2,'३':3,'४':4,'५':5,'६':6,'७':7,'८':8,'९':9,'੦':0,'੧':1,'੨':2,'੩':3,'੪':4,'੫':5,'੬':6,'੭':7,'੮':8,'੯':9};
+const NUMW={ek:1,do:2,teen:3,char:4,chaar:4,paanch:5,panch:5,chhe:6,che:6,saat:7,aath:8,nau:9,das:10,bees:20,pachas:50,pachaas:50,'एक':1,'दो':2,'तीन':3,'चार':4,'पांच':5,'पाँच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'बीस':20,'पचास':50,'ਇੱਕ':1,'ਦੋ':2,'ਤਿੰਨ':3,'ਚਾਰ':4,'ਪੰਜ':5,'ਦਸ':10,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twenty:20,fifty:50};
+const MULW={sau:100,'सौ':100,'ਸੌ':100,hundred:100,hazaar:1000,hazar:1000,'हज़ार':1000,'हजार':1000,'ਹਜ਼ਾਰ':1000,thousand:1000};
+const GOTW=/\b(got|received|paid|mile|mila|mili|liye|liya|lie|jama|wapas|aaye|aaya)\b|मिले|मिला|मिली|लिए|लिया|जमा|वापस|आए|ਮਿਲੇ|ਮਿਲਿਆ|ਲਏ|ਲਿਆ|ਜਮ੍ਹਾ|ਵਾਪਸ/i;
+function parseVoice(text){
+  let s=text.replace(/[०-९੦-੯]/g,d=>DIGITS[d]).replace(/₹|rs\.?|rupay[ea]?|rupees?|रुपये|रुपए|रुपया|ਰੁਪਏ/gi,' ').replace(/(\d),(\d)/g,'$1$2');
+  let amt=0,words=s.split(/\s+/).filter(Boolean),used=new Set();
+  const m=s.match(/\d+(\.\d+)?/);
+  if(m){amt=Number(m[0]);words.forEach((w,i)=>{if(w.includes(m[0]))used.add(i);else if(used.has(i-1)&&MULW[w.toLowerCase()]&&i===[...used].pop()+1){amt*=MULW[w.toLowerCase()];used.add(i)}})}
+  else{let cur=0,tot=0;words.forEach((w,i)=>{const l=w.toLowerCase();if(NUMW[l]!=null){cur+=NUMW[l];used.add(i)}else if(MULW[l]){tot+=(cur||1)*MULW[l];cur=0;used.add(i)}});amt=tot+cur}
+  const t=GOTW.test(s)?'got':'gave';
+  return {amt,t,rest:words.filter((w,i)=>!used.has(i)).join(' ')};
+}
+function findCustInText(text){
+  const low=text.toLowerCase();let best=null;
+  for(const c of D.custs){const n=c.name.toLowerCase(),first=n.split(/\s+/)[0];const hit=low.includes(n)?n.length+100:first.length>2&&low.includes(first)?first.length:0;if(hit&&(!best||hit>best.h))best={c,h:hit,n:low.includes(n)?n:first}}
+  return best;
+}
+const FILLER=new Set('ko ne se ka ki ke diye diya di de dena udhaar udhar gave to from got received mile mila mili liye liya jama wapas for paid को ने से का की के दिए दिया दी उधार मिले मिला मिली लिए लिया जमा वापस ਨੂੰ ਨੇ ਤੋਂ ਦਾ ਦੀ ਦੇ ਦਿੱਤੇ ਦਿੱਤਾ ਉਧਾਰ ਮਿਲੇ ਮਿਲਿਆ ਲਏ ਲਿਆ ਜਮ੍ਹਾ'.split(' '));
+function voiceEntry(c0){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return toast(T('noVoice'));
+  const r=new SR();r.lang={en:'en-IN',hi:'hi-IN',pa:'pa-IN'}[D.lang]||'en-IN';r.interimResults=false;r.maxAlternatives=1;
+  sheet('<h2>'+T('listening')+'</h2><div class="mic" aria-hidden="true">🎤</div><p class="hint">'+T('voiceHint')+'</p><div class="row"><span style="flex:1"></span><button class="btn ghost" id="vNo">'+T('cancel')+'</button></div>',()=>{$('vNo').onclick=()=>{try{r.abort()}catch(e){}closeSheet()}});
+  let got=false;
+  r.onresult=e=>{got=true;handleVoice(e.results[0][0].transcript,c0)};
+  r.onerror=e=>{if(e.error!=='aborted'){closeSheet();toast(e.error==='not-allowed'?T('noVoice'):T('voiceNoAmt'))}};
+  r.onend=()=>{if(!got&&$('vNo'))closeSheet()};
+  try{r.start()}catch(e){closeSheet();toast(T('noVoice'))}
+}
+function handleVoice(text,c0){
+  let c=c0,rest=text;
+  if(!c){const f=findCustInText(text);if(!f){closeSheet();return toast(T('voiceNoName',{t:text}))}c=f.c;rest=text.replace(new RegExp(f.n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),' ')}
+  const p=parseVoice(rest);
+  if(!(p.amt>0)){closeSheet();return toast(T('voiceNoAmt'))}
+  const t=p.t;   // "diye" = gave money or goods; "mile/liye" = got (for a supplier: got goods)
+  const note=p.rest.split(/\s+/).filter(w=>w&&!FILLER.has(w.toLowerCase())).join(' ').slice(0,80);
+  closeSheet();if(!c0)go('#c='+c.id);
+  setTimeout(()=>{entryForm(c,t,null,{amt:String(p.amt),note});toast(T('heard',{t:text}))},c0?0:80);
+}
+
+/* ---------- customer's own read-only hisaab link ---------- */
+const b64u=bytes=>{let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function custLink(c){
+  const es=D.ents.filter(e=>e.cid===c.id).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at-b.at).slice(-60);
+  const snap={v:1,s:D.shop.name,u:D.shop.upi||'',n:c.name,k:kindOf(c),l:D.lang,g:todayISO(),b:balance(c.id),e:es.map(e=>[e.date,e.t,e.amt,(e.note||'').slice(0,40)])};
+  const raw=new TextEncoder().encode(JSON.stringify(snap));let d='j'+b64u(raw);
+  if(typeof CompressionStream==='function'){try{const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());d='z'+b64u(z)}catch(e){}}
+  return new URL('view.html#d='+d,location.href).href;
+}
+async function shareCustLink(c){
+  const link=await custLink(c),text=T('linkMsg',{name:c.name,shop:D.shop.name,link});
+  sheet('<h2>'+T('shareLink')+'</h2><p class="hint">'+T('linkHint')+'</p><textarea id="lkText" rows="4" readonly>'+esc(text)+'</textarea>'+
+    '<div class="row" style="margin-top:12px"><button class="btn ghost" id="lkCopy">'+T('copyLink')+'</button><span style="flex:1"></span>'+(c.phone?'<button class="btn wa" id="lkWa">WhatsApp</button>':'<button class="btn" id="lkShare">'+T('share')+'</button>')+'</div>',()=>{
+      $('lkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast(T('copied'))}catch(e){$('lkText').select()}};
+      if($('lkWa'))$('lkWa').onclick=()=>{window.open('https://wa.me/91'+c.phone+'?text='+encodeURIComponent(text),'_blank','noopener');closeSheet()};
+      if($('lkShare'))$('lkShare').onclick=async()=>{if(navigator.share){try{await navigator.share({text})}catch(e){}}else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')};
+    });
+}
+function moreSheet(c){
+  sheet('<h2>'+esc(c.name)+'</h2><div class="morelist"><button class="btn ghost full" id="mLink">'+T('shareLink')+'</button><button class="btn ghost full" id="mRep">'+T('repeat')+'</button><button class="btn ghost full" id="mEdit">'+T('editCust')+'</button></div>'+
+    '<div class="row" style="margin-top:12px"><span style="flex:1"></span><button class="btn ghost" id="mNo">'+T('cancel')+'</button></div>',()=>{
+      $('mLink').onclick=()=>shareCustLink(c);$('mRep').onclick=()=>recForm(c);$('mEdit').onclick=()=>custForm(c);$('mNo').onclick=closeSheet;
+    });
+}
+
+/* ---------- galla: daily cash book ---------- */
+const CATS=['catGoods','catRent','catSalary','catBill','catHome','catOther'];
+let cashDay=null;
+function cashBefore(day){return D.cash.filter(x=>x.date<day).reduce((a,x)=>a+(x.t==='out'?-x.amt:x.amt),0)}
+function cashView(){
+  cur=null;chrome(true);$('cashBtn').hidden=true;
+  const today=todayISO();if(!cashDay||cashDay>today)cashDay=today;
+  const day=cashDay,rows=D.cash.filter(x=>x.date===day).sort((a,b)=>a.at-b.at);
+  const open=cashBefore(day),sales=rows.filter(x=>x.t==='in'&&!x.open).reduce((a,x)=>a+x.amt,0),exp=rows.filter(x=>x.t==='out').reduce((a,x)=>a+x.amt,0);
+  const opening=open+rows.filter(x=>x.open).reduce((a,x)=>a+x.amt,0),hand=opening+sales-exp;
+  const kin=new Map(D.custs.map(c=>[c.id,kindOf(c)])),khata=D.ents.filter(e=>e.date===day&&e.t==='got'&&kin.get(e.cid)==='c').reduce((a,e)=>a+e.amt,0);
+  const m=day.slice(0,8),mon=D.cash.filter(x=>x.date.startsWith(m)&&!x.open);
+  const mIn=mon.filter(x=>x.t==='in').reduce((a,x)=>a+x.amt,0),mOut=mon.filter(x=>x.t==='out'&&x.cat!=='catHome').reduce((a,x)=>a+x.amt,0);
+  const dlabel=new Date(day+'T12:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'long'});
+  const card=(t,v,cls)=>'<div class="tot '+cls+'"><small>'+t+'</small><b>'+rupees(v)+'</b></div>';
+  $('app').innerHTML='<h1>'+T('cash')+'</h1>'+
+    '<div class="daynav"><button class="btn ghost" id="dPrev" aria-label="Previous day">‹</button><b>'+dlabel+'</b><button class="btn ghost" id="dNext" aria-label="Next day"'+(day>=today?' disabled':'')+'>›</button></div>'+
+    '<div class="hand"><small>'+T('inHand')+'</small><b class="big">'+(hand<0?'−':'')+rupees(hand)+'</b><span>'+T('opening')+' '+rupees(opening)+' + '+T('salesToday')+' '+rupees(sales)+' − '+T('expToday')+' '+rupees(exp)+'</span></div>'+
+    (rows.length?'<ul class="cashlist">'+rows.map(x=>'<li data-x="'+x.id+'" tabindex="0" role="button"><span>'+(x.open?T('opening'):x.t==='in'?T('cashIn'):T(x.cat||'catOther'))+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</span><b class="'+(x.t==='in'?'adv':'due')+'">'+(x.t==='in'?'+':'−')+rupees(x.amt)+'</b></li>').join('')+'</ul>':'<p class="hint">'+T('noCash')+'</p>')+
+    (D.cash.length?'':'<button class="link" id="openB">'+T('setOpening')+'</button>')+
+    (khata?'<p class="hint">'+T('khataIn')+': <b>'+rupees(khata)+'</b>. '+T('khataInHint')+'</p>':'')+
+    '<h2 class="rh">'+T('thisMonth')+'</h2><div class="totals">'+card(T('salesToday'),mIn,'adv')+card(T('expToday'),mOut,'due')+'</div>'+
+    '<div class="totals one">'+card(T('profit'),mIn-mOut,mIn-mOut<0?'due':'adv')+'</div>'+
+    '<div class="bottom"><button class="btn gotb" id="cIn">'+T('cashIn')+'</button><button class="btn gave" id="cOut">'+T('cashOut')+'</button></div>';
+  const shift=n=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()+n);cashDay=localISO(d);cashView()};
+  $('dPrev').onclick=()=>shift(-1);$('dNext').onclick=()=>shift(1);
+  $('cIn').onclick=()=>cashForm('in');$('cOut').onclick=()=>cashForm('out');
+  if($('openB'))$('openB').onclick=()=>cashForm('in',null,true);
+  const ul=document.querySelector('.cashlist');if(ul){const h=e=>{const li=e.target.closest('[data-x]');if(li)cashForm(null,D.cash.find(x=>x.id===li.dataset.x))};ul.onclick=h;ul.onkeydown=e=>{if(e.key==='Enter')h(e)}}
+}
+function cashForm(t,x,isOpen){
+  t=x?x.t:t;isOpen=x?!!x.open:!!isOpen;
+  const title=isOpen?T('opening'):t==='in'?T('cashIn'):T('cashOut');
+  sheet('<h2>'+title+'</h2>'+(isOpen?'<p class="hint">'+T('openingHint')+'</p>':'')+
+    '<label for="xAmt">'+T('amount')+'</label><div class="amtwrap"><span>₹</span><input id="xAmt" class="amtin" type="text" inputmode="decimal" autocomplete="off" value="'+(x?money(x.amt).replace(/,/g,''):'')+'"></div>'+
+    (t==='out'?'<label>'+T('category')+'</label><div class="chips" id="xCat">'+CATS.map(k=>'<button type="button" data-c="'+k+'">'+T(k)+'</button>').join('')+'</div>':'')+
+    (isOpen?'':'<label for="xNote">'+T('note').split('(')[0].trim()+'</label><input id="xNote" maxlength="60" value="'+esc(x?x.note||'':'')+'">')+
+    '<div class="row" style="margin-top:16px">'+(x?'<button class="btn danger" id="xDel">'+T('del')+'</button>':'')+'<span style="flex:1"></span><button class="btn ghost" id="xNo">'+T('cancel')+'</button><button class="btn" id="xOk">'+T('save')+'</button></div>',()=>{
+      let cat=x?x.cat||'catOther':'catOther';
+      const seg=()=>{if($('xCat'))$('xCat').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===cat))};seg();
+      if($('xCat'))$('xCat').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;seg()}};
+      $('xAmt').focus();$('xNo').onclick=closeSheet;
+      const ok=()=>{
+        const amt=Math.round(safeCalc($('xAmt').value)*100);if(!(amt>0)||amt>1e11)return toast(T('enterAmount'));
+        const note=$('xNote')?$('xNote').value.trim().slice(0,60):'';
+        if(x){x.amt=amt;x.note=note;if(t==='out')x.cat=cat}
+        else D.cash.push({id:uid(),date:cashDay||todayISO(),t,amt,note,at:Date.now(),...(t==='out'?{cat}:{}),...(isOpen?{open:true}:{})});
+        save();closeSheet();cashView();toast(T('saved'));
+      };
+      $('xOk').onclick=ok;$('xAmt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}};
+      if(x)$('xDel').onclick=()=>{D.cash=D.cash.filter(y=>y.id!==x.id);save();closeSheet();cashView();toast(T('deleted'),T('undo'),()=>{D.cash.push(x);save();cashView()})};
+    });
+}
+
+/* ---------- Google Drive backup and two-phone sync ---------- */
+// One free OAuth client (Google Cloud console, "Web application", origin https://sanyam1121.github.io) is all this needs.
+const GCLIENT='';
+const SYNC_NAME='hisaab-sync.json';
+let SY;try{SY=JSON.parse(localStorage.getItem('hisaab-sync')||'{}')}catch(e){SY={}}
+const sySave=()=>{try{localStorage.setItem('hisaab-sync',JSON.stringify({on:SY.on,fileId:SY.fileId,last:SY.last}))}catch(e){}};
+let gTok=null,gExp=0,gClient=null,syncing=false,syncTimer=null;
+function loadGis(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function getToken(interactive){
+  if(gTok&&Date.now()<gExp-60000)return gTok;
+  if(!interactive)return null;
+  await loadGis();
+  return new Promise((ok,no)=>{
+    gClient=google.accounts.oauth2.initTokenClient({client_id:GCLIENT,scope:'https://www.googleapis.com/auth/drive.file',
+      callback:r=>{if(r&&r.access_token){gTok=r.access_token;gExp=Date.now()+(Number(r.expires_in)||3600)*1000;ok(gTok)}else no(r)},
+      error_callback:e=>no(e)});
+    gClient.requestAccessToken({prompt:SY.on?'':'consent'});
+  });
+}
+async function gfetch(url,opt){
+  const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+gTok},(opt||{}).headers||{})}));
+  if(r.status===401){gTok=null;throw new Error('auth')}
+  if(!r.ok)throw new Error('drive '+r.status);
+  return r;
+}
+async function findFile(){
+  if(SY.fileId){try{await gfetch('https://www.googleapis.com/drive/v3/files/'+SY.fileId+'?fields=id,trashed');return SY.fileId}catch(e){if(e.message==='auth')throw e;SY.fileId=null}}
+  const q=encodeURIComponent("name='"+SYNC_NAME+"' and trashed=false");
+  const j=await (await gfetch('https://www.googleapis.com/drive/v3/files?spaces=drive&fields=files(id,modifiedTime)&orderBy=modifiedTime desc&q='+q)).json();
+  return j.files&&j.files[0]?j.files[0].id:null;
+}
+const LOCAL_ONLY=['lang','pin','lastBackup'];
+function mergeData(a,b){
+  // a = this phone, b = Drive. Newest version of each record wins; deletions win over older edits.
+  const out=Object.assign({},b,a);
+  out.dels=Object.assign({},b.dels||{});for(const [id,t] of Object.entries(a.dels||{}))out.dels[id]=Math.max(t,out.dels[id]||0);
+  for(const k of LISTS){
+    const m=new Map();
+    for(const r of [...(b[k]||[]),...(a[k]||[])]){const o=m.get(r.id);if(!o||(r.u||0)>=(o.u||0))m.set(r.id,r)}
+    out[k]=[...m.values()].filter(r=>!(out.dels[r.id]>=(r.u||0)));
+  }
+  out.billNo=Math.max(a.billNo||0,b.billNo||0);
+  out.shop=a.shop||b.shop;
+  if(a.shop&&b.shop&&(b.shopU||0)>(a.shopU||0)){out.shop=b.shop;out.shopU=b.shopU}
+  for(const k of LOCAL_ONLY)out[k]=a[k];
+  return out;
+}
+function syncChip(){
+  const el=$('syncChip');if(!el)return;
+  if(!SY.on||!GCLIENT){el.hidden=true;return}
+  el.hidden=false;
+  if(syncing){el.textContent=T('syncing');return}
+  if(!gTok||Date.now()>=gExp-60000){el.textContent=T('syncTap');return}
+  const mins=Math.floor((Date.now()-(SY.last||0))/60000);
+  el.textContent=T('synced',{t:mins<1?T('justNow'):T('minsAgo',{n:mins})});
+}
+async function driveSync(interactive){
+  if(!GCLIENT||syncing)return;
+  syncing=true;syncChip();
+  try{
+    if(!await getToken(interactive)){syncing=false;syncChip();return}
+    const id=await findFile();let remote=null;
+    if(id){remote=await (await gfetch('https://www.googleapis.com/drive/v3/files/'+id+'?alt=media')).json()}
+    const merged=remote&&Array.isArray(remote.custs)?mergeData(D,remote):D;
+    const changed=merged!==D&&JSON.stringify(merged)!==JSON.stringify(D);
+    if(changed){D=merged;fixShape();sigs=null;track(false);try{localStorage.setItem('hisaab',JSON.stringify(D))}catch(e){}}
+    const up={...D};for(const k of LOCAL_ONLY)delete up[k];
+    const body=JSON.stringify(up);
+    if(id){await gfetch('https://www.googleapis.com/upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});SY.fileId=id}
+    else{
+      const bd='hisaab'+uid(),meta=JSON.stringify({name:SYNC_NAME,mimeType:'application/json'});
+      const mp='--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+meta+'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+bd+'--';
+      const j=await (await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:mp})).json();SY.fileId=j.id;
+    }
+    SY.on=true;SY.last=Date.now();sySave();
+    if(changed&&$('modal').hidden)route();
+  }catch(e){if(interactive)toast(T('syncFail'))}
+  syncing=false;syncChip();
+}
+function driveSoon(){if(SY.on&&gTok){clearTimeout(syncTimer);syncTimer=setTimeout(()=>driveSync(false),6000)}}
+setInterval(syncChip,60000);
+
 /* ---------- helpers for customers and suppliers ---------- */
 const kindOf=c=>c&&c.kind==='s'?'s':'c';
 // balance = gave − got. For a customer, positive means they owe you. For a supplier, negative means you owe them.
@@ -258,12 +729,17 @@ function route(){
   const m=location.hash.match(/^#c=(.+)$/);
   if(!D.shop)return setupView();
   if(location.hash==='#reports')return reportsView();
+  if(location.hash==='#cash')return cashView();
   if(m&&D.custs.some(c=>c.id===m[1]))return custView(m[1]);
   homeView();
 }
 window.addEventListener('popstate',route);
 function go(hash){if(location.hash!==hash)history.pushState(null,'',hash||location.pathname);route()}
-function chrome(back){$('backBtn').hidden=!back;$('setBtn').hidden=false;$('repBtn').hidden=false}
+function chrome(back){$('backBtn').hidden=!back;$('setBtn').hidden=false;$('repBtn').hidden=false;$('eyeBtn').hidden=false;$('cashBtn').hidden=false;syncChip()}
+let hideAmt=localStorage.getItem('hisaab-hide')==='1';
+function applyHide(){document.body.classList.toggle('hideamt',hideAmt);$('eyeBtn').setAttribute('aria-pressed',String(hideAmt));$('eyeBtn').setAttribute('aria-label',T('hideAmt'))}
+$('eyeBtn').onclick=()=>{hideAmt=!hideAmt;localStorage.setItem('hisaab-hide',hideAmt?'1':'0');applyHide()};
+applyHide();
 
 function setupView(){
   cur=null;$('backBtn').hidden=true;$('setBtn').hidden=true;$('repBtn').hidden=true;
@@ -293,23 +769,24 @@ function homeView(){
   $('app').innerHTML=(needBackup?'<div class="banner">💾 '+(bannerDays===null?T('backupNever'):T('backupDays',{d:bannerDays}))+' <button class="btn" id="bkNow">'+T('saveBackup')+'</button></div>':'')+
     '<div class="seg kinds" id="kindSeg"><button data-k="c" class="'+(tab==='c'?'on':'')+'">'+T('customers')+(nC?' <span class="n">'+nC+'</span>':'')+'</button><button data-k="s" class="'+(tab==='s'?'on':'')+'">'+T('suppliers')+(nS?' <span class="n">'+nS+'</span>':'')+'</button></div>'+
     '<div class="totals"><div class="tot due"><small>'+(tab==='c'?T('toCollect'):T('youOwe'))+'</small><b>'+rupees(big)+'</b><small>'+(tab==='c'?(nd===1?T('fromOne'):T('fromN',{n:nd})):(nd===1?T('toOne'):T('toN',{n:nd})))+'</small></div><div class="tot adv"><small>'+(tab==='c'?T('advanceHeld'):T('advPaid'))+'</small><b>'+rupees(adv)+'</b></div></div>'+
-    (due.length?'<div class="duebox"><h2>📅 '+T('dueToday')+' <span class="n">'+due.length+'</span></h2>'+due.map(({c,o})=>'<button class="duerow" data-c="'+c.id+'"><span>'+esc(c.name)+'</span><small class="'+(c.promise<today?'late':'')+'">'+(c.promise<today?T('overdue')+' · ':'')+fmtDate(c.promise)+'</small><b class="due">'+rupees(o)+'</b></button>').join('')+'</div>':'')+
+    (due.length?'<div class="duebox"><h2>📅 '+T('dueToday')+' <span class="n">'+due.length+'</span><button class="btn wa sm" id="remAll">'+T('remindAll')+'</button></h2>'+due.map(({c,o})=>'<button class="duerow" data-c="'+c.id+'"><span>'+esc(c.name)+'</span><small class="'+(c.promise<today?'late':'')+'">'+(c.promise<today?T('overdue')+' · ':'')+fmtDate(c.promise)+'</small><b class="due">'+rupees(o)+'</b></button>').join('')+'</div>':'')+
     (mine.length?'<div class="tools"><input id="q" type="search" placeholder="'+esc(T('search'))+'" aria-label="'+esc(T('search'))+'" value="'+esc(query)+'"><select id="sort" aria-label="Sort"><option value="due">'+T('sortDue')+'</option><option value="recent">'+T('sortRecent')+'</option><option value="name">'+T('sortName')+'</option></select></div>':'')+
-    '<div id="clist"></div><button class="btn fab" id="addC">'+(tab==='c'?T('addCustomer'):T('addSupplier'))+'</button>';
+    '<div id="clist"></div><button class="btn fab" id="addC">'+(tab==='c'?T('addCustomer'):T('addSupplier'))+'</button>'+(D.custs.length?'<button class="btn micfab" id="homeVoice" aria-label="'+esc(T('voice'))+'">🎤</button>':'');
   const draw=()=>{
     const q=query.trim().toLowerCase();
     let list=rows.filter(r=>!q||r.c.name.toLowerCase().includes(q)||(r.c.phone||'').includes(q));
     list.sort(sortBy==='name'?(a,b)=>a.c.name.localeCompare(b.c.name):sortBy==='recent'?(a,b)=>b.at-a.at:(a,b)=>b.o-a.o||b.at-a.at);
     $('clist').innerHTML=!mine.length?'<p class="empty">'+(tab==='c'?T('noCustomers'):T('noSuppliers'))+'</p>':!list.length?'<p class="empty">'+T('noMatch')+'</p>':
-      list.map(({c,b,at})=>{const [cls,lbl]=balLabelK(b,tab);return '<button class="cust" data-c="'+c.id+'"><span class="av" style="background:'+avColor(c.name)+'">'+esc(initial(c.name))+'</span><span class="nm"><b>'+esc(c.name)+'</b><small>'+fmtDate(localISO(new Date(at)))+(c.promise&&tab==='c'&&owed(b,'c')>0?' · 📅 '+fmtDate(c.promise):'')+'</small></span><span class="amt '+cls+'"><b>'+(b?rupees(b):'₹0')+'</b><small>'+lbl+'</small></span></button>'}).join('');
+      list.map(({c,b,at})=>{const [cls,lbl]=balLabelK(b,tab);return '<button class="cust" data-c="'+c.id+'"><span class="av" style="background:'+avColor(c.name)+'">'+esc(initial(c.name))+'</span><span class="nm"><b>'+esc(c.name)+'</b><small>'+fmtDate(localISO(new Date(at)))+(c.promise&&tab==='c'&&owed(b,'c')>0?' · 📅 '+fmtDate(c.promise):'')+'</small></span><span class="amt '+cls+'"><b>'+(b?rupees(b):'₹0')+'</b><small>'+(c.limit&&tab==='c'&&b>c.limit?'⚠ '+T('overLimit'):lbl)+'</small></span></button>'}).join('');
   };
   draw();
   if($('q')){$('q').oninput=()=>{query=$('q').value;draw()};$('sort').value=sortBy;$('sort').onchange=()=>{sortBy=$('sort').value;draw()}}
   $('kindSeg').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;tab=b.dataset.k;D.tab=tab;save();query='';homeView()};
   $('app').querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>go('#c='+b.dataset.c)));
   $('clist').onclick=e=>{const b=e.target.closest('[data-c]');if(b)go('#c='+b.dataset.c)};
-  $('addC').onclick=()=>custForm(null,tab);
+  $('addC').onclick=()=>custForm(null,tab);if($('homeVoice'))$('homeVoice').onclick=()=>voiceEntry(null);
   if($('bkNow'))$('bkNow').onclick=saveBackup;
+  if($('remAll'))$('remAll').onclick=()=>remindAll(due.map(r=>r.c));
 }
 
 function custForm(c,kind){
@@ -319,6 +796,7 @@ function custForm(c,kind){
     (canPick&&!c?'<button class="btn ghost full" id="pickC">📇 '+T('pickContact')+'</button>':'')+
     '<label for="cName">'+T('name')+'</label><input id="cName" maxlength="40" autocomplete="off" value="'+esc(c?c.name:'')+'">'+
     '<label for="cPhone">'+T('phone')+'</label><input id="cPhone" type="tel" inputmode="tel" maxlength="16" autocomplete="off" value="'+esc(c?c.phone||'':'')+'">'+
+    (k==='c'?'<label for="cLim">'+T('limit')+'</label><div class="amtwrap sm"><span>₹</span><input id="cLim" type="text" inputmode="decimal" autocomplete="off" value="'+(c&&c.limit?plain(c.limit).replace(/,/g,''):'')+'"></div>':'')+
     '<div class="row" style="margin-top:16px">'+(c?'<button class="btn danger" id="cDel">'+T('del')+'</button>':'')+'<span style="flex:1"></span><button class="btn ghost" id="cCancel">'+T('cancel')+'</button><button class="btn" id="cSave">'+T('save')+'</button></div>',()=>{
       $('cCancel').onclick=closeSheet;
       if($('pickC'))$('pickC').onclick=async()=>{
@@ -330,8 +808,9 @@ function custForm(c,kind){
         if(!name)return toast(T('needName'));
         if($('cPhone').value.trim()&&phone.length!==10)return toast(T('badPhone'));
         if(D.custs.some(x=>kindOf(x)===k&&x.name.toLowerCase()===name.toLowerCase()&&(!c||x.id!==c.id)))return toast(T('dupName'));
-        if(c){c.name=name;c.phone=phone;save();closeSheet();route()}
-        else{const n={id:uid(),name,phone,kind:k,created:Date.now()};D.custs.push(n);save();closeSheet();go('#c='+n.id)}
+        const lim=$('cLim')&&$('cLim').value.trim()?Math.round(safeCalc($('cLim').value)*100):0;
+        if(c){c.name=name;c.phone=phone;if(lim>0)c.limit=lim;else delete c.limit;save();closeSheet();route()}
+        else{const n={id:uid(),name,phone,kind:k,created:Date.now()};if(lim>0)n.limit=lim;D.custs.push(n);save();closeSheet();go('#c='+n.id)}
       };
       if(c)$('cDel').onclick=()=>{
         if(!confirm(T('delCustQ',{name:c.name})))return;
@@ -349,16 +828,25 @@ function custView(id){
   const rows=ents.map(e=>{run+=e.t==='gave'?e.amt:-e.amt;return{e,run}}).reverse();
   const promise=k==='c'&&owed(b,'c')>0?(c.promise?'<div class="promise'+(c.promise<today?' late':'')+'">📅 '+T('payBy')+': <b>'+fmtDate(c.promise)+'</b>'+(c.promise<today?' · '+T('overdue'):'')+' <button class="link" id="prSet">'+T('change')+'</button><button class="link" id="prClr">'+T('clear')+'</button></div>':'<button class="link" id="prSet">📅 '+T('setPayBy')+'</button>'):'';
   $('app').innerHTML='<div class="bal"><div class="row" style="align-items:flex-start"><span class="av" style="background:'+avColor(c.name)+'">'+esc(initial(c.name))+'</span><div style="flex:1;min-width:0"><h1 style="margin:0">'+esc(c.name)+'</h1><span class="ph">'+(k==='s'?T('suppliers').replace(/s$/,'')+' · ':'')+(c.phone?esc(c.phone.replace(/(\d{5})(\d{5})/,'$1 $2')):'')+'</span></div></div>'+
-    '<div class="big '+cls+'">'+(b?rupees(b):'₹0')+'</div><div class="lbl '+cls+'">'+lbl+'</div>'+promise+
-    '<div class="acts">'+(k==='c'?'<button class="btn wa" id="remind">'+T('remind')+'</button>':'')+'<button class="btn ghost" id="stmt">'+T('statement')+'</button>'+(c.phone?'<a class="btn ghost" href="tel:+91'+esc(c.phone)+'">'+T('call')+'</a>':'')+'<button class="btn ghost" id="editC">'+T('editCust')+'</button></div></div>'+
+    '<div class="big '+cls+'">'+(b?rupees(b):'₹0')+'</div><div class="lbl '+cls+'">'+lbl+(c.limit?' <span class="lim'+(b>c.limit?' over':'')+'">· '+T('limitShort')+' '+rupees(c.limit)+(b>c.limit?' ⚠':'')+'</span>':'')+'</div>'+promise+recCard(c)+
+    '<div class="acts">'+(k==='c'?'<button class="btn wa" id="remind">'+T('remind')+'</button>':'')+'<button class="btn ghost" id="stmt">'+T('statement')+'</button>'+(c.phone?'<a class="btn ghost" href="tel:+91'+esc(c.phone)+'">'+T('call')+'</a>':'')+'<button class="btn ghost" id="billB">'+T('makeBill')+'</button><button class="btn ghost" id="voiceB">'+T('voice')+'</button><button class="btn ghost" id="moreB">'+T('more')+'</button></div></div>'+
     (ents.length?'<table class="ledger"><thead><tr><th>'+T('entryCol')+'</th><th>'+T('gaveCol')+'</th><th>'+T('gotCol')+'</th></tr></thead><tbody>'+
       rows.map(({e,run})=>'<tr data-e="'+e.id+'"><td><span class="note">'+(e.note?esc(e.note):'—')+(e.ph&&e.ph.length?' <span class="cam" title="'+esc(T('billPhoto'))+'">📷</span>':'')+'</span><span class="dt">'+fmtDate(e.date)+'</span></td><td class="'+(k==='c'?'due':'got')+'">'+(e.t==='gave'?rupees(e.amt):'')+'</td><td class="'+(k==='c'?'got':'due')+'">'+(e.t==='got'?rupees(e.amt):'')+'<span class="run" style="display:block">'+T('balCol')+' '+(owed(run,k)<0?'−':'')+rupees(run)+'</span></td></tr>').join('')+'</tbody></table>'
       :'<p class="empty">'+T('noEntries')+'</p>')+
     (k==='c'?'<div class="bottom"><button class="btn gave" id="gaveB">'+T('gave')+'</button><button class="btn gotb" id="gotB">'+T('got')+'</button></div>'
            :'<div class="bottom"><button class="btn gave" id="gotB">'+T('gotGoods')+'</button><button class="btn gotb" id="gaveB">'+T('paidThem')+'</button></div>');
   $('gaveB').onclick=()=>entryForm(c,'gave');$('gotB').onclick=()=>entryForm(c,'got');
-  $('editC').onclick=()=>custForm(c);$('stmt').onclick=()=>statement(c);
+  $('moreB').onclick=()=>moreSheet(c);$('stmt').onclick=()=>statement(c);
   if($('remind'))$('remind').onclick=()=>remind(c);
+  $('billB').onclick=()=>billForm(c);$('voiceB').onclick=()=>voiceEntry(c);
+  $('app').querySelectorAll('[data-rskip]').forEach(b=>b.onclick=()=>{
+    const r=D.recs.find(x=>x.id===b.dataset.rskip),today=todayISO();r.skips=r.skips||[];
+    if(r.skips.includes(today)){r.skips=r.skips.filter(x=>x!==today);if(r.last===today)r.last=localISO(new Date(Date.now()-864e5));save();runRecs();toast(T('saved'))}
+    else{r.skips.push(today);r.skips=r.skips.slice(-120);D.ents=D.ents.filter(e=>!(e.rid===r.id&&e.date===today));save();toast(T('skipped'))}
+    route();
+  });
+  $('app').querySelectorAll('[data-redit]').forEach(b=>b.onclick=()=>recForm(c,D.recs.find(x=>x.id===b.dataset.redit)));
+  $('app').querySelectorAll('[data-rstop]').forEach(b=>b.onclick=()=>{if(confirm(T('stopRepeat'))){D.recs.find(x=>x.id===b.dataset.rstop).stopped=true;save();route()}});
   if($('prSet'))$('prSet').onclick=()=>{
     sheet('<h2>'+T('payBy')+' · '+esc(c.name)+'</h2><input id="prDate" type="date" min="'+today+'" value="'+(c.promise&&c.promise>=today?c.promise:today)+'"><div class="row" style="margin-top:16px"><span style="flex:1"></span><button class="btn ghost" id="prNo">'+T('cancel')+'</button><button class="btn" id="prOk">'+T('save')+'</button></div>',()=>{
       $('prNo').onclick=closeSheet;$('prOk').onclick=()=>{const v=$('prDate').value;if(v){c.promise=v;save()}closeSheet();route()};
@@ -369,18 +857,20 @@ function custView(id){
 }
 $('backBtn').onclick=()=>{if(history.length>1&&location.hash)history.back();else go('')};
 $('repBtn').onclick=()=>go('#reports');
+$('cashBtn').onclick=()=>{cashDay=todayISO();go('#cash')};
+$('syncChip').onclick=()=>driveSync(true);
 
-function entryForm(c,t,ent){
-  const k=kindOf(c),type=ent?ent.t:t;
+function entryForm(c,t,ent,pre){
+  const k=kindOf(c),type=ent?ent.t:t;pre=pre||{};
   const label=tt=>k==='s'?(tt==='got'?T('gotGoods'):T('paidThem')):(tt==='gave'?T('gave'):T('got'));
   // red = the debt grows, green = it shrinks, for both kinds
   const tone=tt=>(k==='c')===(tt==='gave')?'gave':'gotb';
   sheet('<h2>'+(ent?T('editEntry'):label(type))+' · '+esc(c.name)+'</h2>'+
     (ent?'<div class="seg" id="tSeg"><button data-t="'+(k==='s'?'got':'gave')+'">'+label(k==='s'?'got':'gave')+'</button><button data-t="'+(k==='s'?'gave':'got')+'">'+label(k==='s'?'gave':'got')+'</button></div>':'')+
-    '<label for="eAmt">'+T('amount')+'</label><div class="amtwrap"><span>₹</span><input id="eAmt" class="amtin" type="text" inputmode="decimal" autocomplete="off" value="'+(ent?plain(ent.amt).replace(/,/g,''):'')+'"></div>'+
+    '<label for="eAmt">'+T('amount')+'</label><div class="amtwrap"><span>₹</span><input id="eAmt" class="amtin" type="text" inputmode="decimal" autocomplete="off" value="'+(ent?plain(ent.amt).replace(/,/g,''):pre.amt||'')+'"></div>'+
     '<div class="ops" role="group" aria-label="Calculator"><button type="button" data-op="+">+</button><button type="button" data-op="−">−</button><button type="button" data-op="×">×</button><button type="button" data-op="÷">÷</button><button type="button" data-op="back" aria-label="Delete last character">⌫</button></div>'+
     '<p class="calc" id="calcOut">'+T('calcHint')+'</p>'+
-    '<label for="eNote">'+T('note').split('(')[0].trim()+'</label><input id="eNote" maxlength="80" placeholder="'+esc(T('note'))+'" value="'+esc(ent?ent.note:'')+'">'+
+    '<label for="eNote">'+T('note').split('(')[0].trim()+'</label><input id="eNote" maxlength="80" placeholder="'+esc(T('note'))+'" value="'+esc(ent?ent.note:pre.note||'')+'">'+itemChips()+
     '<label for="eDate">'+T('date')+'</label><input id="eDate" type="date" max="'+todayISO()+'" value="'+(ent?ent.date:todayISO())+'">'+
     '<div class="photos" id="phList"></div><label class="btn ghost full phadd" id="phAdd">'+T('addPhoto')+'<input type="file" id="phIn" accept="image/*" hidden></label>'+
     '<div class="row" style="margin-top:16px">'+(ent?'<button class="btn danger" id="eDel">'+T('del')+'</button>':'')+'<span style="flex:1"></span><button class="btn ghost" id="eCancel">'+T('cancel')+'</button><button class="btn '+tone(type)+'" id="eSave">'+T('save')+'</button></div>',()=>{
@@ -413,11 +903,20 @@ function entryForm(c,t,ent){
         if(b.dataset.op==='back')amt.value=amt.value.slice(0,-1);else amt.value+=b.dataset.op;
         preview();amt.focus();
       };
-      amt.focus();
+      if($('chips'))$('chips').onclick=e=>{
+        const b=e.target.closest('[data-it]');if(!b)return;const it=D.items.find(x=>x.id===b.dataset.it);if(!it)return;
+        const p=plain(it.price).replace(/,/g,'');amt.value=amt.value.trim()?amt.value.trim()+'+'+p:p;
+        const n=$('eNote');n.value=(n.value.trim()?n.value.trim()+', ':'')+it.name;n.value=n.value.slice(0,80);preview();
+      };
+      preview();amt.focus();
       $('eCancel').onclick=closeSheet;
       const submit=()=>{
         const v=safeCalc(amt.value),paise=Math.round(v*100);
         if(!(paise>0)||paise>1e11)return toast(T('enterAmount'));
+        if(k==='c'&&c.limit&&tt==='gave'){
+          const after=balance(c.id)-(ent?(ent.t==='gave'?ent.amt:-ent.amt):0)+paise;
+          if(after>c.limit&&!confirm(T('overLimitQ',{name:c.name,amt:rupees(after),lim:rupees(c.limit)})))return;
+        }
         const date=$('eDate').value||todayISO(),note=$('eNote').value.trim().slice(0,80);
         const ph=phs.length?[...phs]:undefined;
         if(ent){Object.assign(ent,{t:tt,amt:paise,date,note});if(ph)ent.ph=ph;else delete ent.ph}else D.ents.push({id:uid(),cid:c.id,t:tt,amt:paise,note,date,at:Date.now(),...(ph?{ph}:{})});
@@ -452,6 +951,22 @@ function remind(c){
       $('rmWa').onclick=()=>{if(!need())return;window.open('https://wa.me/91'+c.phone+'?text='+encodeURIComponent($('rmText').value),'_blank','noopener');closeSheet()};
       $('rmSms').onclick=()=>{if(!need())return;location.href='sms:+91'+c.phone+'?body='+encodeURIComponent($('rmText').value);closeSheet()};
     });
+}
+function remindAll(list){
+  const q=list.filter(c=>c.phone&&balance(c.id)>0);
+  if(!q.length)return toast(T('noPhonesDue'));
+  let i=0;
+  const step=()=>{
+    if(i>=q.length){closeSheet();toast(T('allSent'));return}
+    const c=q[i],b=balance(c.id);
+    const pay=D.shop.upi&&okUpi(D.shop.upi)?T('msgPay',{link:payLink(c,b)}):'';
+    sheet('<h2>'+esc(c.name)+' · <span class="due">'+rupees(b)+'</span></h2><p class="hint">'+T('nOfM',{n:i+1,m:q.length})+'</p><textarea id="raText" rows="6" maxlength="1000">'+esc(T('msg',{name:c.name,amt:plain(b),shop:D.shop.name,pay}))+'</textarea>'+
+      '<div class="row" style="margin-top:12px"><button class="btn wa" id="raGo">'+T('sendNext')+'</button><button class="btn ghost" id="raSkip">'+T('skip')+'</button><span style="flex:1"></span><button class="btn ghost" id="raStop">'+T('stop')+'</button></div>',()=>{
+        $('raGo').onclick=()=>{window.open('https://wa.me/91'+c.phone+'?text='+encodeURIComponent($('raText').value),'_blank','noopener');i++;step()};
+        $('raSkip').onclick=()=>{i++;step()};$('raStop').onclick=closeSheet;
+      });
+  };
+  step();
 }
 function statement(c){
   const k=kindOf(c),ents=entsOf(c.id),b=balance(c.id);let run=0;
@@ -523,19 +1038,23 @@ function shopQr(){
 /* ---------- settings, backup, PIN ---------- */
 $('setBtn').onclick=()=>{
   sheet('<h2>'+T('settings')+'</h2><label>'+T('language')+'</label><div class="seg" id="lSeg">'+LANGS.map(([k,n])=>'<button data-l="'+k+'" class="'+(D.lang===k?'on':'')+'">'+n+'</button>').join('')+'</div>'+
-    '<h2 style="margin-top:20px">'+T('shopInfo')+'</h2><label for="stName">'+T('shopName')+'</label><input id="stName" maxlength="50" value="'+esc(D.shop.name)+'"><label for="stUpi">'+T('upi')+'</label><input id="stUpi" maxlength="80" autocapitalize="off" spellcheck="false" inputmode="email" value="'+esc(D.shop.upi||'')+'"><p class="hint">'+T('upiHint')+'</p>'+
+    '<h2 style="margin-top:20px">'+T('shopInfo')+'</h2><label for="stName">'+T('shopName')+'</label><input id="stName" maxlength="50" value="'+esc(D.shop.name)+'"><label for="stUpi">'+T('upi')+'</label><input id="stUpi" maxlength="80" autocapitalize="off" spellcheck="false" inputmode="email" value="'+esc(D.shop.upi||'')+'"><p class="hint">'+T('upiHint')+'</p><label for="stGst">'+T('gstin')+'</label><input id="stGst" maxlength="15" autocapitalize="characters" spellcheck="false" value="'+esc(D.shop.gstin||'')+'">'+
     '<h2 style="margin-top:20px">'+T('backup')+'</h2><p class="hint">'+T('backupHint')+'</p><div class="row"><button class="btn" id="bk">'+T('saveBackup')+'</button><button class="btn ghost" id="rs">'+T('restore')+'</button><input type="file" id="rsFile" accept=".json,application/json" hidden></div>'+
-    '<h2 style="margin-top:20px">'+T('tools')+'</h2><div class="row"><button class="btn ghost" id="qrB">🔳 '+T('shopQr')+'</button><button class="btn ghost" id="xlB">⬇ '+T('exportX')+'</button></div>'+
+    '<h2 style="margin-top:20px">'+T('drive')+'</h2><p class="hint">'+T('driveHint')+'</p>'+(GCLIENT?(SY.on?'<div class="row"><button class="btn" id="drNow">'+T('driveNow')+'</button><button class="btn ghost" id="drOff">'+T('driveOff')+'</button></div>':'<button class="btn" id="drOn">'+T('driveOn')+'</button>'):'<p class="hint"><i>'+T('driveSetup')+'</i></p>')+
+    '<h2 style="margin-top:20px">'+T('tools')+'</h2><div class="row"><button class="btn ghost" id="qrB">🔳 '+T('shopQr')+'</button><button class="btn ghost" id="xlB">⬇ '+T('exportX')+'</button><button class="btn ghost" id="itB">🏷 '+T('items')+'</button></div>'+
     '<h2 style="margin-top:20px">'+T('pin')+'</h2><p class="hint">'+T('pinHint')+'</p><button class="btn ghost" id="pinB">'+(D.pin?T('removePin'):T('setPin'))+'</button>'+
     '<div class="row" style="margin-top:22px"><button class="btn danger" id="wipe">'+T('wipe')+'</button><span style="flex:1"></span><button class="btn" id="stOk">'+T('save')+'</button></div>',()=>{
       $('lSeg').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;D.lang=b.dataset.l;save();closeSheet();route();$('setBtn').click()};
       $('stOk').onclick=()=>{
         const n=$('stName').value.trim(),u=$('stUpi').value.trim();
         if(!n)return toast(T('needName'));if(u&&!okUpi(u))return toast(T('badUpi'));
-        D.shop={name:n.slice(0,50),upi:u};save();closeSheet();route();toast(T('saved'));
+        D.shop={name:n.slice(0,50),upi:u};D.shopU=Date.now();const g=$('stGst').value.trim().toUpperCase().replace(/\s/g,'');if(g)D.shop.gstin=g.slice(0,15);save();closeSheet();route();toast(T('saved'));
       };
       $('bk').onclick=saveBackup;
-      $('qrB').onclick=()=>{closeSheet();shopQr()};$('xlB').onclick=exportCsv;
+      if($('drOn'))$('drOn').onclick=()=>{closeSheet();driveSync(true)};
+      if($('drNow'))$('drNow').onclick=()=>{closeSheet();driveSync(true)};
+      if($('drOff'))$('drOff').onclick=()=>{SY={};sySave();gTok=null;try{google.accounts.oauth2.revoke&&gTok&&google.accounts.oauth2.revoke(gTok)}catch(e){}closeSheet();syncChip()};
+      $('qrB').onclick=()=>{closeSheet();shopQr()};$('itB').onclick=()=>{closeSheet();itemsSheet()};$('xlB').onclick=exportCsv;
       $('rs').onclick=()=>$('rsFile').click();
       $('rsFile').onchange=async()=>{
         const f=$('rsFile').files[0];if(!f)return;
@@ -543,7 +1062,7 @@ $('setBtn').onclick=()=>{
           if(!confirm(T('restoreQ',{n:d.custs.length})))return;
           const photos=d.photos||{};delete d.photos;
           for(const [id,data] of Object.entries(photos)){try{await photoPut(id,await dataToBlob(data))}catch(e){}}
-          D=Object.assign({},DEF,d);save();closeSheet();go('');toast(T('restored'));gcPhotos();
+          D=Object.assign({},DEF,d);fixShape();sigs=null;track(false);save();closeSheet();go('');toast(T('restored'));gcPhotos();
         }catch(e){toast(T('badBackup'))}
       };
       $('pinB').onclick=()=>{if(D.pin){D.pin=null;save();closeSheet();toast(T('saved'))}else{closeSheet();setPinFlow()}};
@@ -591,5 +1110,8 @@ function closeSheet(){$('modal').hidden=true;$('sheet').innerHTML='';lastFocus&&
 $('modal').onclick=e=>{if(e.target===$('modal'))closeSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeSheet()});
 
-route();lockNow();setTimeout(gcPhotos,20000);
+runRecs();route();if(SY.on)setTimeout(()=>driveSync(false),1500);lockNow();setTimeout(gcPhotos,20000);
+// the shop may stay open past midnight: add the new day's repeat charges then
+let dayNow=todayISO();setInterval(()=>{if(todayISO()!==dayNow){dayNow=todayISO();if(runRecs())route()}},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&runRecs())route()});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

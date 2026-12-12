@@ -158,3 +158,53 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #c9d2de;borde
 .viewer{position:fixed;inset:0;z-index:80;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:12px}
 .viewer img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:8px;background:#fff}
 .vbar{display:flex;gap:10px}
+
+/* batch 1: hide amounts, limits, remind all, repeat charges */
+body.hideamt .amt b,body.hideamt .big,body.hideamt .tot b,body.hideamt .ledger td:not(:first-child),body.hideamt .duerow b,body.hideamt .lim,body.hideamt .rec b+*{filter:blur(8px);user-select:none}
+#eyeBtn[aria-pressed=true]{background:#ffffff22}
+.amtwrap.sm span{font-size:20px}.amtwrap.sm input{padding-left:34px}
+.lim{font-weight:500;color:var(--dim)}.lim.over{color:var(--due);font-weight:800}
+.duebox h2 .btn.sm{margin-left:auto;min-height:36px;font-size:14px;padding:2px 12px}
+.rec{background:#f0f7f3;border:1.5px solid #cfe6d8;border-radius:12px;padding:8px 10px;margin-top:10px;font-size:15px}
+.rec small{color:var(--dim)}
+.rec .row{gap:4px;margin-top:2px}
+
+/* batch 2: item chips, bills, voice */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chips button{border:1.5px solid var(--line,#d5ddd8);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:15px;min-height:38px;cursor:pointer}
+.chips button small{color:var(--dim)}
+.chips button:active{background:#e8f3ec}
+.itlist{list-style:none;padding:0;margin:8px 0}
+.itlist li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef1ef}
+.itlist li span{flex:1}
+.itadd{display:grid;grid-template-columns:1fr 120px;gap:8px}
+.itadd .btn{grid-column:1/-1}
+.itadd .amtwrap{margin:0}
+.bhead,.bline{display:grid;grid-template-columns:1fr 58px 86px 30px;gap:6px;align-items:center}
+.bhead{font-size:13px;color:var(--dim);margin-top:10px}
+.bline{margin-top:6px}
+.bline input{margin:0;padding:10px 8px;min-width:0}
+.btot{display:flex;flex-direction:column;align-items:flex-end;margin:12px 0 6px;font-size:15px;color:var(--dim)}
+.btot b{font-size:24px;color:var(--ink,#14211b)}
+.billimg{width:100%;border-radius:10px;border:1px solid #e3e8e5;margin-top:6px}
+.micfab{position:fixed;z-index:15;right:max(16px,calc(50% - 304px));bottom:calc(86px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;padding:0;font-size:24px;background:#fff;color:var(--ink,#14211b);border:1.5px solid #d5ddd8;box-shadow:0 4px 14px #0002}
+.mic{font-size:56px;text-align:center;margin:12px 0;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.mic{animation:none}}
+
+/* batch 3: more menu, galla, sync */
+.morelist{display:grid;gap:8px}
+.syncchip{display:block;background:none;border:0;padding:0;margin-top:1px;color:#f3dfae;font:inherit;font-size:13px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.daynav{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.daynav b{flex:1;text-align:center;font-size:18px}
+.daynav .btn{min-width:48px;font-size:22px;padding:0}
+.hand{background:#fff;border:1.5px solid #dfe3ea;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column}
+.hand small{color:var(--dim)}
+.hand .big{font-size:38px}
+.hand span{color:var(--dim);font-size:14px;margin-top:4px}
+.cashlist{list-style:none;padding:0;margin:12px 0}
+.cashlist li{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid #eef0f4;cursor:pointer}
+.cashlist li small{display:block;color:var(--dim);font-size:14px}
+.cashlist li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.totals.one{grid-template-columns:1fr;margin-top:8px}
+#app:has(.hand){padding-bottom:110px}
