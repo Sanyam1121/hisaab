@@ -533,32 +533,112 @@ function parseVoice(text){
   const t=GOTW.test(s)?'got':'gave';
   return {amt,t,rest:words.filter((w,i)=>!used.has(i)).join(' ')};
 }
+const FILLER=new Set('ko ne se ka ki ke diye diya di de dena udhaar udhar gave to from got received mile mila mili liye liya jama wapas for paid को ने से का की के दिए दिया दी उधार मिले मिला मिली लिए लिया जमा वापस ਨੂੰ ਨੇ ਤੋਂ ਦਾ ਦੀ ਦੇ ਦਿੱਤੇ ਦਿੱਤਾ ਉਧਾਰ ਮਿਲੇ ਮਿਲਿਆ ਲਏ ਲਿਆ ਜਮ੍ਹਾ'.split(' '));
+// Speech in Hindi/Punjabi script vs names saved in English letters: compare a rough Latin "sound skeleton".
+const TRL={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ए':'e','ऐ':'ai','ओ':'o','औ':'au','क':'k','ख':'kh','ग':'g','घ':'gh','च':'ch','छ':'chh','ज':'j','झ':'jh','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ँ':'n','क़':'k','ख़':'kh','ग़':'g','ज़':'z','फ़':'f','ड़':'r','ढ़':'rh','ੳ':'u','ਅ':'a','ੲ':'i','ਸ':'s','ਹ':'h','ਕ':'k','ਖ':'kh','ਗ':'g','ਘ':'gh','ਚ':'ch','ਛ':'chh','ਜ':'j','ਝ':'jh','ਟ':'t','ਠ':'th','ਡ':'d','ਢ':'dh','ਣ':'n','ਤ':'t','ਥ':'th','ਦ':'d','ਧ':'dh','ਨ':'n','ਪ':'p','ਫ':'ph','ਬ':'b','ਭ':'bh','ਮ':'m','ਯ':'y','ਰ':'r','ਲ':'l','ਵ':'v','ੜ':'r','ਸ਼':'sh','ਜ਼':'z','ਫ਼':'f','ਾ':'a','ਿ':'i','ੀ':'i','ੁ':'u','ੂ':'u','ੇ':'e','ੈ':'ai','ੋ':'o','ੌ':'au','ਂ':'n','ੰ':'n','ਆ':'a','ਇ':'i','ਈ':'i','ਉ':'u','ਊ':'u','ਏ':'e','ਐ':'ai','ਓ':'o','ਔ':'au'};
+function skel(w){
+  let x=String(w).normalize('NFC').toLowerCase().split('').map(ch=>TRL[ch]!=null?TRL[ch]:ch).join('');
+  x=x.replace(/[^a-z]/g,'').replace(/ph/g,'f').replace(/w/g,'v').replace(/z/g,'j').replace(/q/g,'k').replace(/c(?!h)/g,'k').replace(/([a-z])h/g,'$1').replace(/[aeiouy]/g,'').replace(/(.)\1+/g,'$1');
+  return x;
+}
 function findCustInText(text){
-  const low=text.toLowerCase();let best=null;
-  for(const c of D.custs){const n=c.name.toLowerCase(),first=n.split(/\s+/)[0];const hit=low.includes(n)?n.length+100:first.length>2&&low.includes(first)?first.length:0;if(hit&&(!best||hit>best.h))best={c,h:hit,n:low.includes(n)?n:first}}
+  const low=text.toLowerCase(),words=text.split(/\s+/).filter(Boolean),wsk=words.map(skel);
+  let best=null;
+  for(const c of D.custs){
+    const n=c.name.toLowerCase(),parts=c.name.split(/\s+/).filter(Boolean),psk=parts.map(skel);
+    let h=0,used=null;
+    if(low.includes(n)){h=200+n.length;used=n}
+    else{
+      // all name words in a row, or just the first name, matched by sound
+      for(let i=0;i<wsk.length;i++){
+        if(psk.length>1&&psk.every((p,k)=>p&&wsk[i+k]===p)){const v=150+psk.join('').length;if(v>h){h=v;used=words.slice(i,i+psk.length).join(' ')}}
+        if(psk[0]&&psk[0].length>=2&&wsk[i]===psk[0]){const v=50+psk[0].length;if(v>h){h=v;used=words[i]}}
+      }
+    }
+    if(h&&(!best||h>best.h))best={c,h,n:used};
+  }
   return best;
 }
-const FILLER=new Set('ko ne se ka ki ke diye diya di de dena udhaar udhar gave to from got received mile mila mili liye liya jama wapas for paid को ने से का की के दिए दिया दी उधार मिले मिला मिली लिए लिया जमा वापस ਨੂੰ ਨੇ ਤੋਂ ਦਾ ਦੀ ਦੇ ਦਿੱਤੇ ਦਿੱਤਾ ਉਧਾਰ ਮਿਲੇ ਮਿਲਿਆ ਲਏ ਲਿਆ ਜਮ੍ਹਾ'.split(' '));
+const VERR={
+  'not-allowed':['The microphone is blocked for this site. Allow it in your browser settings (tap the lock or ⓘ next to the address), then try again. You can also type below.','इस साइट के लिए माइक बंद है। ब्राउज़र सेटिंग में इजाज़त दें (पते के पास ताले या ⓘ पर दबाएँ), फिर दोबारा करें। नीचे लिख भी सकते हैं।','ਇਸ ਸਾਈਟ ਲਈ ਮਾਈਕ ਬੰਦ ਹੈ। ਬ੍ਰਾਊਜ਼ਰ ਸੈਟਿੰਗ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ (ਪਤੇ ਕੋਲ ਤਾਲੇ ਜਾਂ ⓘ ਤੇ ਦਬਾਓ), ਫਿਰ ਦੁਬਾਰਾ ਕਰੋ। ਹੇਠਾਂ ਲਿਖ ਵੀ ਸਕਦੇ ਹੋ।'],
+  'service-not-allowed':['Voice typing is not allowed here. On iPhone, open the site in Safari (not from the home-screen icon) and turn on Siri & Dictation. Or type below; the keyboard\'s 🎤 key also works.','यहाँ आवाज़ से लिखना चालू नहीं है। iPhone पर साइट Safari में खोलें (होम-स्क्रीन आइकन से नहीं) और Siri व डिक्टेशन चालू करें। या नीचे लिखें; कीबोर्ड का 🎤 बटन भी चलता है।','ਇੱਥੇ ਆਵਾਜ਼ ਨਾਲ ਲਿਖਣਾ ਚਾਲੂ ਨਹੀਂ ਹੈ। iPhone ਤੇ ਸਾਈਟ Safari ਵਿੱਚ ਖੋਲ੍ਹੋ (ਹੋਮ-ਸਕ੍ਰੀਨ ਆਈਕਨ ਤੋਂ ਨਹੀਂ) ਅਤੇ Siri ਤੇ ਡਿਕਟੇਸ਼ਨ ਚਾਲੂ ਕਰੋ। ਜਾਂ ਹੇਠਾਂ ਲਿਖੋ; ਕੀਬੋਰਡ ਦਾ 🎤 ਬਟਨ ਵੀ ਚਲਦਾ ਹੈ।'],
+  'network':['Voice typing needs internet. Check your connection, or type below.','आवाज़ से लिखने के लिए इंटरनेट चाहिए। कनेक्शन देखें, या नीचे लिखें।','ਆਵਾਜ਼ ਨਾਲ ਲਿਖਣ ਲਈ ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ ਹੈ। ਕਨੈਕਸ਼ਨ ਵੇਖੋ, ਜਾਂ ਹੇਠਾਂ ਲਿਖੋ।'],
+  'no-speech':['Nothing was heard. Tap "Try again" and speak right away, close to the phone.','कुछ सुनाई नहीं दिया। "फिर से बोलें" दबाएँ और तुरंत, फ़ोन के पास बोलें।','ਕੁਝ ਸੁਣਾਈ ਨਹੀਂ ਦਿੱਤਾ। "ਫਿਰ ਬੋਲੋ" ਦਬਾਓ ਅਤੇ ਤੁਰੰਤ, ਫ਼ੋਨ ਦੇ ਨੇੜੇ ਬੋਲੋ।'],
+  'audio-capture':['No microphone was found, or another app is using it. Close other apps using the mic, or type below.','माइक नहीं मिला, या कोई और ऐप उसे चला रहा है। दूसरे ऐप बंद करें, या नीचे लिखें।','ਮਾਈਕ ਨਹੀਂ ਮਿਲਿਆ, ਜਾਂ ਕੋਈ ਹੋਰ ਐਪ ਉਸਨੂੰ ਵਰਤ ਰਹੀ ਹੈ। ਹੋਰ ਐਪਾਂ ਬੰਦ ਕਰੋ, ਜਾਂ ਹੇਠਾਂ ਲਿਖੋ।'],
+  'language-not-supported':['This phone cannot listen in this language. Switch the app language in Settings, or type below.','यह फ़ोन इस भाषा में नहीं सुन सकता। सेटिंग में ऐप की भाषा बदलें, या नीचे लिखें।','ਇਹ ਫ਼ੋਨ ਇਸ ਭਾਸ਼ਾ ਵਿੱਚ ਨਹੀਂ ਸੁਣ ਸਕਦਾ। ਸੈਟਿੰਗ ਵਿੱਚ ਐਪ ਦੀ ਭਾਸ਼ਾ ਬਦਲੋ, ਜਾਂ ਹੇਠਾਂ ਲਿਖੋ।'],
+  none:['This browser cannot listen. Type the sentence below instead; your keyboard\'s 🎤 key can fill it in by voice.','यह ब्राउज़र सुन नहीं सकता। नीचे वाक्य लिखें; कीबोर्ड का 🎤 बटन बोलकर भी भर सकता है।','ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਸੁਣ ਨਹੀਂ ਸਕਦਾ। ਹੇਠਾਂ ਵਾਕ ਲਿਖੋ; ਕੀਬੋਰਡ ਦਾ 🎤 ਬਟਨ ਬੋਲ ਕੇ ਵੀ ਭਰ ਸਕਦਾ ਹੈ।'],
+  other:['Voice typing stopped ({e}). Try again, or type below.','आवाज़ से लिखना रुक गया ({e})। फिर कोशिश करें, या नीचे लिखें।','ਆਵਾਜ਼ ਨਾਲ ਲਿਖਣਾ ਰੁਕ ਗਿਆ ({e})। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਹੇਠਾਂ ਲਿਖੋ।']};
+const VW={tryAgain:['🎤 Try again','🎤 फिर से बोलें','🎤 ਫਿਰ ਬੋਲੋ'],orType:['Or type it:','या लिखें:','ਜਾਂ ਲਿਖੋ:'],go:['Fill in','भरें','ਭਰੋ'],
+  pickWho:['Who is this for?','यह किसके लिए है?','ਇਹ ਕਿਸ ਲਈ ਹੈ?'],speakNow:['Speak now…','अब बोलिए…','ਹੁਣ ਬੋਲੋ…']};
+const vt=(o,k,v)=>{let x=(o[k]||o.other)[LANGS.findIndex(l=>l[0]===D.lang)]||(o[k]||o.other)[0];for(const q in v||{})x=x.replace('{'+q+'}',v[q]);return x};
+let recNow=null;
 function voiceEntry(c0){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return toast(T('noVoice'));
-  const r=new SR();r.lang={en:'en-IN',hi:'hi-IN',pa:'pa-IN'}[D.lang]||'en-IN';r.interimResults=false;r.maxAlternatives=1;
-  sheet('<h2>'+T('listening')+'</h2><div class="mic" aria-hidden="true">🎤</div><p class="hint">'+T('voiceHint')+'</p><div class="row"><span style="flex:1"></span><button class="btn ghost" id="vNo">'+T('cancel')+'</button></div>',()=>{$('vNo').onclick=()=>{try{r.abort()}catch(e){}closeSheet()}});
-  let got=false;
-  r.onresult=e=>{got=true;handleVoice(e.results[0][0].transcript,c0)};
-  r.onerror=e=>{if(e.error!=='aborted'){closeSheet();toast(e.error==='not-allowed'?T('noVoice'):T('voiceNoAmt'))}};
-  r.onend=()=>{if(!got&&$('vNo'))closeSheet()};
-  try{r.start()}catch(e){closeSheet();toast(T('noVoice'))}
+  sheet('<h2 id="vTitle">'+(SR?vt(VW,'speakNow'):T('voice'))+'</h2>'+
+    '<div class="mic'+(SR?'':' off')+'" id="vMic" aria-hidden="true">🎤</div>'+
+    '<p class="vheard" id="vHeard" aria-live="polite"></p>'+
+    '<p class="hint" id="vMsg">'+T('voiceHint')+'</p>'+
+    '<label for="vText">'+vt(VW,'orType')+'</label><div class="row vtype"><input id="vText" maxlength="120" autocomplete="off" placeholder="'+esc(c0?'500 diye doodh':'Ramesh 500 diye doodh')+'"><button class="btn" id="vGo">'+vt(VW,'go')+'</button></div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn ghost" id="vAgain" hidden>'+vt(VW,'tryAgain')+'</button><span style="flex:1"></span><button class="btn ghost" id="vNo">'+T('cancel')+'</button></div>',()=>{
+      $('vNo').onclick=()=>{stopRec();closeSheet()};
+      const go=()=>{const v=$('vText').value.trim();if(v){stopRec();handleVoice(v,c0)}};
+      $('vGo').onclick=go;$('vText').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+      $('vText').onfocus=()=>stopRec();
+      $('vAgain').onclick=()=>listen(SR,c0);
+      if(SR)listen(SR,c0);else{$('vMsg').textContent=vt(VERR,'none');$('vMsg').className='verr'}
+    });
+}
+function stopRec(){if(recNow){const r=recNow;recNow=null;try{r.abort()}catch(e){}}}
+function listen(SR,c0){
+  stopRec();
+  let r;try{r=new SR()}catch(e){return voiceFail('none')}
+  recNow=r;
+  r.lang={en:'en-IN',hi:'hi-IN',pa:'pa-IN'}[D.lang]||'en-IN';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  let text='',done=false,errored=false;
+  const show=()=>{if($('vHeard'))$('vHeard').textContent=text?'“'+text+'”':''};
+  const finish=()=>{if(done||recNow!==r)return;done=true;recNow=null;if(text.trim())handleVoice(text.trim(),c0);else if(!errored)voiceFail('no-speech')};
+  $('vAgain').hidden=true;$('vMic').classList.remove('off');$('vMsg').className='hint';$('vMsg').textContent=T('voiceHint');$('vTitle').textContent=vt(VW,'speakNow');text='';show();
+  r.onresult=e=>{
+    let fin='',tmp='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}
+    text=(fin+' '+tmp).replace(/\s+/g,' ').trim();show();
+    if(fin&&!tmp){try{r.stop()}catch(x){}setTimeout(finish,250)}
+  };
+  r.onerror=e=>{if(e.error==='aborted'||recNow!==r)return;if(e.error==='no-speech'&&text)return;errored=true;done=true;recNow=null;voiceFail(e.error)};
+  r.onend=()=>finish();
+  // some phones never end on their own: stop after 9 seconds
+  setTimeout(()=>{if(recNow===r){try{r.stop()}catch(x){}setTimeout(finish,600)}},9000);
+  try{r.start()}catch(e){recNow=null;voiceFail('other',String(e&&e.name||e))}
+}
+function voiceFail(code,detail){
+  if(!$('vMsg'))return;
+  $('vMic').classList.add('off');$('vTitle').textContent=T('voice');
+  $('vMsg').textContent=vt(VERR,VERR[code]?code:'other',{e:detail||code});$('vMsg').className='verr';
+  $('vAgain').hidden=code==='none'||code==='service-not-allowed';
 }
 function handleVoice(text,c0){
   let c=c0,rest=text;
-  if(!c){const f=findCustInText(text);if(!f){closeSheet();return toast(T('voiceNoName',{t:text}))}c=f.c;rest=text.replace(new RegExp(f.n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),' ')}
+  if(!c){
+    const f=findCustInText(text);
+    if(!f)return pickCustFor(text);
+    c=f.c;rest=text.replace(new RegExp(f.n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),' ');
+  }
   const p=parseVoice(rest);
-  if(!(p.amt>0)){closeSheet();return toast(T('voiceNoAmt'))}
+  if(!(p.amt>0)){
+    if($('vMsg')){$('vHeard').textContent='“'+text+'”';$('vMsg').textContent=T('voiceNoAmt');$('vMsg').className='verr';$('vMic').classList.add('off');$('vAgain').hidden=false;$('vText').value=text;return}
+    return toast(T('voiceNoAmt'));
+  }
   const t=p.t;   // "diye" = gave money or goods; "mile/liye" = got (for a supplier: got goods)
-  const note=p.rest.split(/\s+/).filter(w=>w&&!FILLER.has(w.toLowerCase())).join(' ').slice(0,80);
+  const note=p.rest.split(/\s+/).filter(w=>w&&!FILLER.has(w.toLowerCase())&&!/^\d+$/.test(w)).join(' ').slice(0,80);
   closeSheet();if(!c0)go('#c='+c.id);
   setTimeout(()=>{entryForm(c,t,null,{amt:String(p.amt),note});toast(T('heard',{t:text}))},c0?0:80);
+}
+function pickCustFor(text){
+  const list=D.custs.filter(c=>kindOf(c)===tab).concat(D.custs.filter(c=>kindOf(c)!==tab));
+  sheet('<h2>'+vt(VW,'pickWho')+'</h2><p class="vheard">“'+esc(text)+'”</p><div class="picklist">'+list.map(c=>'<button class="cust" data-pick="'+c.id+'"><span class="av" style="background:'+avColor(c.name)+'">'+esc(initial(c.name))+'</span><span class="nm"><b>'+esc(c.name)+'</b></span></button>').join('')+'</div>'+
+    '<div class="row" style="margin-top:12px"><span style="flex:1"></span><button class="btn ghost" id="pkNo">'+T('cancel')+'</button></div>',()=>{
+      $('pkNo').onclick=closeSheet;
+      document.querySelector('.picklist').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;const c=D.custs.find(x=>x.id===b.dataset.pick);closeSheet();go('#c='+c.id);setTimeout(()=>{const p=parseVoice(text);if(p.amt>0)entryForm(c,p.t,null,{amt:String(p.amt),note:p.rest.split(/\s+/).filter(w=>w&&!FILLER.has(w.toLowerCase())).join(' ').slice(0,80)});else entryForm(c,'gave')},80)};
+    });
 }
 
 /* ---------- customer's own read-only hisaab link ---------- */

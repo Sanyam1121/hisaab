@@ -236,3 +236,8 @@ body.withtabs main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 body.withtabs #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 .acts .btn{font-size:15.5px}
+.mic.off{animation:none;opacity:.35}
+.vheard{text-align:center;font-size:19px;font-weight:700;min-height:1.4em;margin:4px 0;overflow-wrap:anywhere}
+.verr{background:#fff7e0;border:1.5px solid #f2d68a;border-radius:12px;padding:10px 12px;font-size:15px}
+.vtype{gap:8px}.vtype input{flex:1;margin:0;min-width:0}
+.picklist{display:grid;gap:8px;max-height:50vh;overflow:auto}
