@@ -240,6 +240,32 @@ syncTap:['☁ Tap to sync','☁ सिंक के लिए दबाएँ','
 syncFail:['Could not reach Google Drive. Your entries are safe on this phone; try again when online.','Google Drive से जुड़ नहीं पाए। एंट्री इस फ़ोन पर सुरक्षित हैं; इंटरनेट आने पर दोबारा करें।','Google Drive ਨਾਲ ਜੁੜ ਨਹੀਂ ਸਕੇ। ਐਂਟਰੀਆਂ ਇਸ ਫ਼ੋਨ ਤੇ ਸੁਰੱਖਿਅਤ ਹਨ; ਇੰਟਰਨੈੱਟ ਆਉਣ ਤੇ ਦੁਬਾਰਾ ਕਰੋ।'],
 justNow:['just now','अभी','ਹੁਣੇ'],
 minsAgo:['{n} min ago','{n} मिनट पहले','{n} ਮਿੰਟ ਪਹਿਲਾਂ'],
+tabKhata:['Khata','खाता','ਖਾਤਾ'],
+tabGalla:['Galla','गल्ला','ਗੱਲਾ'],
+hideShort:['Hide ₹','₹ छुपाएँ','₹ ਲੁਕਾਓ'],
+showShort:['Show ₹','₹ दिखाएँ','₹ ਦਿਖਾਓ'],
+owesYou:['{name} owes you','{name} से लेने हैं','{name} ਤੋਂ ਲੈਣੇ ਹਨ'],
+paidExtra:['{name} paid you in advance','{name} ने एडवांस दिया है','{name} ਨੇ ਐਡਵਾਂਸ ਦਿੱਤਾ ਹੈ'],
+youOweN:['You owe {name}','{name} को देने हैं','{name} ਨੂੰ ਦੇਣੇ ਹਨ'],
+youPaidExtra:['You paid {name} in advance','{name} को एडवांस दिया है','{name} ਨੂੰ ਐਡਵਾਂਸ ਦਿੱਤਾ ਹੈ'],
+allSettled:['All settled with {name}','{name} से हिसाब बराबर','{name} ਨਾਲ ਹਿਸਾਬ ਬਰਾਬਰ'],
+gaveSub:['they owe more','उधार बढ़ेगा','ਉਧਾਰ ਵਧੇਗਾ'],
+gotSub:['they owe less','उधार घटेगा','ਉਧਾਰ ਘਟੇਗਾ'],
+gotGoodsSub:['you owe more','आपका उधार बढ़ेगा','ਤੁਹਾਡਾ ਉਧਾਰ ਵਧੇਗਾ'],
+paidThemSub:['you owe less','आपका उधार घटेगा','ਤੁਹਾਡਾ ਉਧਾਰ ਘਟੇਗਾ'],
+youGaveCol:['You gave','आपने दिया','ਤੁਸੀਂ ਦਿੱਤਾ'],
+youGotCol:['You got','आपको मिला','ਤੁਹਾਨੂੰ ਮਿਲਿਆ'],
+afterThis:['Balance after: {amt}','इसके बाद बाकी: {amt}','ਇਸ ਤੋਂ ਬਾਅਦ ਬਾਕੀ: {amt}'],
+tapToEdit:['Tap an entry to change or delete it.','किसी एंट्री को बदलने या हटाने के लिए उसे दबाएँ।','ਕਿਸੇ ਐਂਟਰੀ ਨੂੰ ਬਦਲਣ ਜਾਂ ਹਟਾਉਣ ਲਈ ਉਸਨੂੰ ਦਬਾਓ।'],
+guideTitle:['How it works','कैसे चलता है','ਕਿਵੇਂ ਚਲਦਾ ਹੈ'],
+guide1:['Add a customer with the "{btn}" button below.','नीचे "{btn}" बटन से ग्राहक जोड़ें।','ਹੇਠਾਂ "{btn}" ਬਟਨ ਨਾਲ ਗਾਹਕ ਜੋੜੋ।'],
+guide2:['When you give goods on udhaar, open the customer and tap the red "{btn}" button.','जब उधार पर सामान दें, ग्राहक खोलें और लाल "{btn}" बटन दबाएँ।','ਜਦੋਂ ਉਧਾਰ ਤੇ ਸਮਾਨ ਦਿਓ, ਗਾਹਕ ਖੋਲ੍ਹੋ ਅਤੇ ਲਾਲ "{btn}" ਬਟਨ ਦਬਾਓ।'],
+guide3:['When they pay you, tap the green "{btn}" button. The app keeps the total for you.','जब वे पैसे दें, हरा "{btn}" बटन दबाएँ। कुल हिसाब ऐप रखेगा।','ਜਦੋਂ ਉਹ ਪੈਸੇ ਦੇਣ, ਹਰਾ "{btn}" ਬਟਨ ਦਬਾਓ। ਕੁੱਲ ਹਿਸਾਬ ਐਪ ਰੱਖੇਗੀ।'],
+guideS:['Suppliers is for wholesalers you buy from on credit.','"सप्लायर" उन थोक वालों के लिए है जिनसे आप उधार माल लेते हैं।','"ਸਪਲਾਇਰ" ਉਹਨਾਂ ਥੋਕ ਵਾਲਿਆਂ ਲਈ ਹੈ ਜਿਨ੍ਹਾਂ ਤੋਂ ਤੁਸੀਂ ਉਧਾਰ ਮਾਲ ਲੈਂਦੇ ਹੋ।'],
+speakEntry:['🎤 Speak','🎤 बोलें','🎤 ਬੋਲੋ'],
+custOwe:['Customers owe you','ग्राहकों से लेने हैं','ਗਾਹਕਾਂ ਤੋਂ ਲੈਣੇ ਹਨ'],
+youOweSup:['You owe suppliers','सप्लायरों को देने हैं','ਸਪਲਾਇਰਾਂ ਨੂੰ ਦੇਣੇ ਹਨ'],
+cashHint:['The cash in your drawer: money in from cash sales, money out for expenses.','आपके गल्ले का कैश: नकद बिक्री से आया, खर्च में गया।','ਤੁਹਾਡੇ ਗੱਲੇ ਦਾ ਕੈਸ਼: ਨਕਦ ਵਿਕਰੀ ਤੋਂ ਆਇਆ, ਖਰਚੇ ਵਿੱਚ ਗਿਆ।'],
 supMsg:['Namaste {name} ji, this is {shop}. Our account with you:\n{lines}\nBalance: {bal}','नमस्ते {name} जी, {shop} से। आपके साथ हमारा हिसाब:\n{lines}\nबाकी: {bal}','ਸਤ ਸ੍ਰੀ ਅਕਾਲ {name} ਜੀ, {shop} ਤੋਂ। ਤੁਹਾਡੇ ਨਾਲ ਸਾਡਾ ਹਿਸਾਬ:\n{lines}\nਬਾਕੀ: {bal}']
 };
 const LANGS=[['en','English'],['hi','हिंदी'],['pa','ਪੰਜਾਬੀ']];
@@ -565,7 +591,7 @@ const CATS=['catGoods','catRent','catSalary','catBill','catHome','catOther'];
 let cashDay=null;
 function cashBefore(day){return D.cash.filter(x=>x.date<day).reduce((a,x)=>a+(x.t==='out'?-x.amt:x.amt),0)}
 function cashView(){
-  cur=null;chrome(true);$('cashBtn').hidden=true;
+  cur=null;chrome(false,'cash');
   const today=todayISO();if(!cashDay||cashDay>today)cashDay=today;
   const day=cashDay,rows=D.cash.filter(x=>x.date===day).sort((a,b)=>a.at-b.at);
   const open=cashBefore(day),sales=rows.filter(x=>x.t==='in'&&!x.open).reduce((a,x)=>a+x.amt,0),exp=rows.filter(x=>x.t==='out').reduce((a,x)=>a+x.amt,0);
@@ -575,15 +601,16 @@ function cashView(){
   const mIn=mon.filter(x=>x.t==='in').reduce((a,x)=>a+x.amt,0),mOut=mon.filter(x=>x.t==='out'&&x.cat!=='catHome').reduce((a,x)=>a+x.amt,0);
   const dlabel=new Date(day+'T12:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'long'});
   const card=(t,v,cls)=>'<div class="tot '+cls+'"><small>'+t+'</small><b>'+rupees(v)+'</b></div>';
-  $('app').innerHTML='<h1>'+T('cash')+'</h1>'+
+  $('app').innerHTML='<h1>'+T('cash')+'</h1><p class="hint">'+T('cashHint')+'</p>'+
     '<div class="daynav"><button class="btn ghost" id="dPrev" aria-label="Previous day">‹</button><b>'+dlabel+'</b><button class="btn ghost" id="dNext" aria-label="Next day"'+(day>=today?' disabled':'')+'>›</button></div>'+
     '<div class="hand"><small>'+T('inHand')+'</small><b class="big">'+(hand<0?'−':'')+rupees(hand)+'</b><span>'+T('opening')+' '+rupees(opening)+' + '+T('salesToday')+' '+rupees(sales)+' − '+T('expToday')+' '+rupees(exp)+'</span></div>'+
+    '<div class="cashacts"><button class="btn gotb" id="cIn">+ '+T('cashIn')+'</button><button class="btn gave" id="cOut">− '+T('cashOut')+'</button></div>'+
     (rows.length?'<ul class="cashlist">'+rows.map(x=>'<li data-x="'+x.id+'" tabindex="0" role="button"><span>'+(x.open?T('opening'):x.t==='in'?T('cashIn'):T(x.cat||'catOther'))+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</span><b class="'+(x.t==='in'?'adv':'due')+'">'+(x.t==='in'?'+':'−')+rupees(x.amt)+'</b></li>').join('')+'</ul>':'<p class="hint">'+T('noCash')+'</p>')+
     (D.cash.length?'':'<button class="link" id="openB">'+T('setOpening')+'</button>')+
     (khata?'<p class="hint">'+T('khataIn')+': <b>'+rupees(khata)+'</b>. '+T('khataInHint')+'</p>':'')+
     '<h2 class="rh">'+T('thisMonth')+'</h2><div class="totals">'+card(T('salesToday'),mIn,'adv')+card(T('expToday'),mOut,'due')+'</div>'+
     '<div class="totals one">'+card(T('profit'),mIn-mOut,mIn-mOut<0?'due':'adv')+'</div>'+
-    '<div class="bottom"><button class="btn gotb" id="cIn">'+T('cashIn')+'</button><button class="btn gave" id="cOut">'+T('cashOut')+'</button></div>';
+    '';
   const shift=n=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()+n);cashDay=localISO(d);cashView()};
   $('dPrev').onclick=()=>shift(-1);$('dNext').onclick=()=>shift(1);
   $('cIn').onclick=()=>cashForm('in');$('cOut').onclick=()=>cashForm('out');
@@ -699,6 +726,11 @@ setInterval(syncChip,60000);
 /* ---------- helpers for customers and suppliers ---------- */
 const kindOf=c=>c&&c.kind==='s'?'s':'c';
 // balance = gave − got. For a customer, positive means they owe you. For a supplier, negative means you owe them.
+function balSentence(b,k,name){
+  if(!b)return T('allSettled',{name});
+  if(k==='s')return b<0?T('youOweN',{name}):T('youPaidExtra',{name});
+  return b>0?T('owesYou',{name}):T('paidExtra',{name});
+}
 function balLabelK(b,k){
   if(k==='s')return b<0?['due',T('youOwe')]:b>0?['got',T('advPaid')]:['zero',T('settled')];
   return balLabel(b);
@@ -722,7 +754,7 @@ let cur=null,sortBy='due',query='';
 function applyLang(){
   document.documentElement.lang=D.lang;document.title=T('brand')+' – khata';
   $('brand').textContent=T('brand');$('shopName').textContent=D.shop?D.shop.name:'';
-  $('setBtn').setAttribute('aria-label',T('settings'));$('repBtn').setAttribute('aria-label',T('reports'));$('backBtn').setAttribute('aria-label','Back');
+  $('tbHomeL').textContent=T('tabKhata');$('tbCashL').textContent=T('tabGalla');$('tbRepL').textContent=T('reports');$('tbSetL').textContent=T('settings');if(typeof applyHide==='function')applyHide();$('backBtn').setAttribute('aria-label','Back');
 }
 function route(){
   applyLang();
@@ -735,14 +767,19 @@ function route(){
 }
 window.addEventListener('popstate',route);
 function go(hash){if(location.hash!==hash)history.pushState(null,'',hash||location.pathname);route()}
-function chrome(back){$('backBtn').hidden=!back;$('setBtn').hidden=false;$('repBtn').hidden=false;$('eyeBtn').hidden=false;$('cashBtn').hidden=false;syncChip()}
+function chrome(back,tabName){
+  $('backBtn').hidden=!back;$('tabbar').hidden=!!back;$('eyeBtn').hidden=false;
+  document.body.classList.toggle('withtabs',!back);
+  $('tabbar').querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===tabName;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  syncChip();
+}
 let hideAmt=localStorage.getItem('hisaab-hide')==='1';
-function applyHide(){document.body.classList.toggle('hideamt',hideAmt);$('eyeBtn').setAttribute('aria-pressed',String(hideAmt));$('eyeBtn').setAttribute('aria-label',T('hideAmt'))}
+function applyHide(){document.body.classList.toggle('hideamt',hideAmt);$('eyeLbl').textContent=hideAmt?T('showShort'):T('hideShort');$('eyeBtn').setAttribute('aria-pressed',String(hideAmt));$('eyeBtn').setAttribute('aria-label',T('hideAmt'))}
 $('eyeBtn').onclick=()=>{hideAmt=!hideAmt;localStorage.setItem('hisaab-hide',hideAmt?'1':'0');applyHide()};
 applyHide();
 
 function setupView(){
-  cur=null;$('backBtn').hidden=true;$('setBtn').hidden=true;$('repBtn').hidden=true;
+  cur=null;$('backBtn').hidden=true;$('tabbar').hidden=true;$('eyeBtn').hidden=true;document.body.classList.remove('withtabs');
   $('app').innerHTML='<h1>'+T('setupTitle')+'</h1><p class="hint">'+T('privacy')+'</p>'+
     '<label>'+T('language')+'</label><div class="seg" id="langSeg">'+LANGS.map(([k,n])=>'<button data-l="'+k+'" class="'+(D.lang===k?'on':'')+'">'+n+'</button>').join('')+'</div>'+
     '<label for="sName">'+T('shopName')+'</label><input id="sName" maxlength="50" autocomplete="organization">'+
@@ -758,7 +795,7 @@ function setupView(){
 }
 
 function homeView(){
-  cur=null;chrome(false);
+  cur=null;chrome(false,'home');
   const mine=D.custs.filter(c=>kindOf(c)===tab),nC=D.custs.filter(c=>kindOf(c)==='c').length,nS=D.custs.length-nC;
   let big=0,adv=0,nd=0;
   const rows=mine.map(c=>{const b=owed(balance(c.id),tab);if(b>0){big+=b;nd++}else adv-=b;return{c,b:balance(c.id),o:b,at:lastAt(c.id)||c.created}});
@@ -768,15 +805,15 @@ function homeView(){
   const needBackup=D.ents.length>=5&&(bannerDays===null||bannerDays>=7);
   $('app').innerHTML=(needBackup?'<div class="banner">💾 '+(bannerDays===null?T('backupNever'):T('backupDays',{d:bannerDays}))+' <button class="btn" id="bkNow">'+T('saveBackup')+'</button></div>':'')+
     '<div class="seg kinds" id="kindSeg"><button data-k="c" class="'+(tab==='c'?'on':'')+'">'+T('customers')+(nC?' <span class="n">'+nC+'</span>':'')+'</button><button data-k="s" class="'+(tab==='s'?'on':'')+'">'+T('suppliers')+(nS?' <span class="n">'+nS+'</span>':'')+'</button></div>'+
-    '<div class="totals"><div class="tot due"><small>'+(tab==='c'?T('toCollect'):T('youOwe'))+'</small><b>'+rupees(big)+'</b><small>'+(tab==='c'?(nd===1?T('fromOne'):T('fromN',{n:nd})):(nd===1?T('toOne'):T('toN',{n:nd})))+'</small></div><div class="tot adv"><small>'+(tab==='c'?T('advanceHeld'):T('advPaid'))+'</small><b>'+rupees(adv)+'</b></div></div>'+
+    (mine.length?'<div class="totals'+(adv?'':' one')+'"><div class="tot due"><small>'+(tab==='c'?T('custOwe'):T('youOweSup'))+'</small><b>'+rupees(big)+'</b><small>'+(tab==='c'?(nd===1?T('fromOne'):T('fromN',{n:nd})):(nd===1?T('toOne'):T('toN',{n:nd})))+'</small></div>'+(adv?'<div class="tot adv"><small>'+(tab==='c'?T('advanceHeld'):T('advPaid'))+'</small><b>'+rupees(adv)+'</b></div>':'')+'</div>':'')+
     (due.length?'<div class="duebox"><h2>📅 '+T('dueToday')+' <span class="n">'+due.length+'</span><button class="btn wa sm" id="remAll">'+T('remindAll')+'</button></h2>'+due.map(({c,o})=>'<button class="duerow" data-c="'+c.id+'"><span>'+esc(c.name)+'</span><small class="'+(c.promise<today?'late':'')+'">'+(c.promise<today?T('overdue')+' · ':'')+fmtDate(c.promise)+'</small><b class="due">'+rupees(o)+'</b></button>').join('')+'</div>':'')+
     (mine.length?'<div class="tools"><input id="q" type="search" placeholder="'+esc(T('search'))+'" aria-label="'+esc(T('search'))+'" value="'+esc(query)+'"><select id="sort" aria-label="Sort"><option value="due">'+T('sortDue')+'</option><option value="recent">'+T('sortRecent')+'</option><option value="name">'+T('sortName')+'</option></select></div>':'')+
-    '<div id="clist"></div><button class="btn fab" id="addC">'+(tab==='c'?T('addCustomer'):T('addSupplier'))+'</button>'+(D.custs.length?'<button class="btn micfab" id="homeVoice" aria-label="'+esc(T('voice'))+'">🎤</button>':'');
+    '<div id="clist"></div><div class="homeacts">'+(D.custs.length?'<button class="btn ghost" id="homeVoice">'+T('speakEntry')+'</button>':'')+'<button class="btn" id="addC">'+(tab==='c'?T('addCustomer'):T('addSupplier'))+'</button></div>';
   const draw=()=>{
     const q=query.trim().toLowerCase();
     let list=rows.filter(r=>!q||r.c.name.toLowerCase().includes(q)||(r.c.phone||'').includes(q));
     list.sort(sortBy==='name'?(a,b)=>a.c.name.localeCompare(b.c.name):sortBy==='recent'?(a,b)=>b.at-a.at:(a,b)=>b.o-a.o||b.at-a.at);
-    $('clist').innerHTML=!mine.length?'<p class="empty">'+(tab==='c'?T('noCustomers'):T('noSuppliers'))+'</p>':!list.length?'<p class="empty">'+T('noMatch')+'</p>':
+    $('clist').innerHTML=!mine.length?(tab==='c'?'<div class="guide"><h2>'+T('guideTitle')+'</h2><ol><li>'+esc(T('guide1',{btn:T('addCustomer')}))+'</li><li>'+esc(T('guide2',{btn:T('gave')}))+'</li><li>'+esc(T('guide3',{btn:T('got')}))+'</li></ol><p class="hint">'+T('guideS')+'</p></div>':'<p class="empty">'+T('noSuppliers')+'</p>'):!list.length?'<p class="empty">'+T('noMatch')+'</p>':
       list.map(({c,b,at})=>{const [cls,lbl]=balLabelK(b,tab);return '<button class="cust" data-c="'+c.id+'"><span class="av" style="background:'+avColor(c.name)+'">'+esc(initial(c.name))+'</span><span class="nm"><b>'+esc(c.name)+'</b><small>'+fmtDate(localISO(new Date(at)))+(c.promise&&tab==='c'&&owed(b,'c')>0?' · 📅 '+fmtDate(c.promise):'')+'</small></span><span class="amt '+cls+'"><b>'+(b?rupees(b):'₹0')+'</b><small>'+(c.limit&&tab==='c'&&b>c.limit?'⚠ '+T('overLimit'):lbl)+'</small></span></button>'}).join('');
   };
   draw();
@@ -823,18 +860,18 @@ function custForm(c,kind){
 
 function custView(id){
   const c=D.custs.find(x=>x.id===id),k=kindOf(c);cur=c;chrome(true);
-  const b=balance(id),[cls,lbl]=balLabelK(b,k),ents=entsOf(id),today=todayISO();
+  const b=balance(id),[cls]=balLabelK(b,k),ents=entsOf(id),today=todayISO();
   let run=0;
   const rows=ents.map(e=>{run+=e.t==='gave'?e.amt:-e.amt;return{e,run}}).reverse();
   const promise=k==='c'&&owed(b,'c')>0?(c.promise?'<div class="promise'+(c.promise<today?' late':'')+'">📅 '+T('payBy')+': <b>'+fmtDate(c.promise)+'</b>'+(c.promise<today?' · '+T('overdue'):'')+' <button class="link" id="prSet">'+T('change')+'</button><button class="link" id="prClr">'+T('clear')+'</button></div>':'<button class="link" id="prSet">📅 '+T('setPayBy')+'</button>'):'';
   $('app').innerHTML='<div class="bal"><div class="row" style="align-items:flex-start"><span class="av" style="background:'+avColor(c.name)+'">'+esc(initial(c.name))+'</span><div style="flex:1;min-width:0"><h1 style="margin:0">'+esc(c.name)+'</h1><span class="ph">'+(k==='s'?T('suppliers').replace(/s$/,'')+' · ':'')+(c.phone?esc(c.phone.replace(/(\d{5})(\d{5})/,'$1 $2')):'')+'</span></div></div>'+
-    '<div class="big '+cls+'">'+(b?rupees(b):'₹0')+'</div><div class="lbl '+cls+'">'+lbl+(c.limit?' <span class="lim'+(b>c.limit?' over':'')+'">· '+T('limitShort')+' '+rupees(c.limit)+(b>c.limit?' ⚠':'')+'</span>':'')+'</div>'+promise+recCard(c)+
-    '<div class="acts">'+(k==='c'?'<button class="btn wa" id="remind">'+T('remind')+'</button>':'')+'<button class="btn ghost" id="stmt">'+T('statement')+'</button>'+(c.phone?'<a class="btn ghost" href="tel:+91'+esc(c.phone)+'">'+T('call')+'</a>':'')+'<button class="btn ghost" id="billB">'+T('makeBill')+'</button><button class="btn ghost" id="voiceB">'+T('voice')+'</button><button class="btn ghost" id="moreB">'+T('more')+'</button></div></div>'+
-    (ents.length?'<table class="ledger"><thead><tr><th>'+T('entryCol')+'</th><th>'+T('gaveCol')+'</th><th>'+T('gotCol')+'</th></tr></thead><tbody>'+
-      rows.map(({e,run})=>'<tr data-e="'+e.id+'"><td><span class="note">'+(e.note?esc(e.note):'—')+(e.ph&&e.ph.length?' <span class="cam" title="'+esc(T('billPhoto'))+'">📷</span>':'')+'</span><span class="dt">'+fmtDate(e.date)+'</span></td><td class="'+(k==='c'?'due':'got')+'">'+(e.t==='gave'?rupees(e.amt):'')+'</td><td class="'+(k==='c'?'got':'due')+'">'+(e.t==='got'?rupees(e.amt):'')+'<span class="run" style="display:block">'+T('balCol')+' '+(owed(run,k)<0?'−':'')+rupees(run)+'</span></td></tr>').join('')+'</tbody></table>'
+    '<div class="say '+cls+'">'+esc(balSentence(b,k,c.name))+'</div><div class="big '+cls+'">'+(b?rupees(b):'₹0')+'</div><div class="lbl '+cls+'">'+(c.limit?' <span class="lim'+(b>c.limit?' over':'')+'">· '+T('limitShort')+' '+rupees(c.limit)+(b>c.limit?' ⚠':'')+'</span>':'')+'</div>'+promise+recCard(c)+
+    '<div class="acts">'+(k==='c'?'<button class="btn wa" id="remind">💬 '+T('remind')+'</button>':'')+'<button class="btn ghost" id="stmt">📄 '+T('statement')+'</button>'+(c.phone?'<a class="btn ghost" href="tel:+91'+esc(c.phone)+'">📞 '+T('call')+'</a>':'')+'<button class="btn ghost" id="billB">'+T('makeBill')+'</button><button class="btn ghost" id="voiceB">'+T('voice')+'</button><button class="btn ghost" id="moreB">'+T('more')+'</button></div></div>'+
+    (ents.length?'<p class="hint tiny">'+T('tapToEdit')+'</p><table class="ledger"><thead><tr><th>'+T('entryCol')+'</th><th>'+T('youGaveCol')+'</th><th>'+T('youGotCol')+'</th></tr></thead><tbody>'+
+      rows.map(({e,run})=>'<tr data-e="'+e.id+'"><td><span class="note">'+(e.note?esc(e.note):'—')+(e.ph&&e.ph.length?' <span class="cam" title="'+esc(T('billPhoto'))+'">📷</span>':'')+'</span><span class="dt">'+fmtDate(e.date)+'</span><span class="run">'+T('afterThis',{amt:(owed(run,k)<0?'−':'')+rupees(run)})+'</span></td><td class="'+(k==='c'?'due':'got')+'">'+(e.t==='gave'?rupees(e.amt):'')+'</td><td class="'+(k==='c'?'got':'due')+'">'+(e.t==='got'?rupees(e.amt):'')+'</td></tr>').join('')+'</tbody></table>'
       :'<p class="empty">'+T('noEntries')+'</p>')+
-    (k==='c'?'<div class="bottom"><button class="btn gave" id="gaveB">'+T('gave')+'</button><button class="btn gotb" id="gotB">'+T('got')+'</button></div>'
-           :'<div class="bottom"><button class="btn gave" id="gotB">'+T('gotGoods')+'</button><button class="btn gotb" id="gaveB">'+T('paidThem')+'</button></div>');
+    (k==='c'?'<div class="bottom"><button class="btn gave" id="gaveB">'+T('gave')+'<small>'+T('gaveSub')+'</small></button><button class="btn gotb" id="gotB">'+T('got')+'<small>'+T('gotSub')+'</small></button></div>'
+           :'<div class="bottom"><button class="btn gave" id="gotB">'+T('gotGoods')+'<small>'+T('gotGoodsSub')+'</small></button><button class="btn gotb" id="gaveB">'+T('paidThem')+'<small>'+T('paidThemSub')+'</small></button></div>');
   $('gaveB').onclick=()=>entryForm(c,'gave');$('gotB').onclick=()=>entryForm(c,'got');
   $('moreB').onclick=()=>moreSheet(c);$('stmt').onclick=()=>statement(c);
   if($('remind'))$('remind').onclick=()=>remind(c);
@@ -857,6 +894,7 @@ function custView(id){
 }
 $('backBtn').onclick=()=>{if(history.length>1&&location.hash)history.back();else go('')};
 $('repBtn').onclick=()=>go('#reports');
+$('homeTab').onclick=()=>go('');
 $('cashBtn').onclick=()=>{cashDay=todayISO();go('#cash')};
 $('syncChip').onclick=()=>driveSync(true);
 
@@ -994,7 +1032,7 @@ function printBox(html){
 /* ---------- reports ---------- */
 let period='month';
 function reportsView(){
-  cur=null;chrome(true);$('repBtn').hidden=true;
+  cur=null;chrome(false,'rep');
   const today=todayISO(),d=new Date();
   const start=period==='today'?today:period==='week'?localISO(new Date(d.getFullYear(),d.getMonth(),d.getDate()-6)):period==='month'?today.slice(0,8)+'01':'0000';
   const kindById=new Map(D.custs.map(c=>[c.id,kindOf(c)]));

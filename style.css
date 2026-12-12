@@ -208,3 +208,31 @@ body.hideamt .amt b,body.hideamt .big,body.hideamt .tot b,body.hideamt .ledger t
 .cashlist li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .totals.one{grid-template-columns:1fr;margin-top:8px}
 #app:has(.hand){padding-bottom:110px}
+
+/* clearer UI: bottom tabs with words, labelled buttons */
+.eye{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;border-radius:99px;border:1.5px solid #e9c46a80;background:transparent;color:var(--gold);font:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+.eye svg{width:20px;height:20px;fill:var(--gold)}
+.eye[aria-pressed=true]{background:var(--gold);color:var(--cover)}.eye[aria-pressed=true] svg{fill:var(--cover)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#fff;border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 18px -12px #1e3a8a50}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:62px;border:0;background:none;color:var(--dim);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 2px}
+.tabbar svg{width:25px;height:25px;fill:currentColor}
+.tabbar button.on{color:var(--cover);font-weight:800}
+.tabbar button.on svg{background:#8e1b1b14;border-radius:99px;padding:2px 14px;width:auto;box-sizing:content-box}
+body.withtabs main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.homeacts{position:fixed;left:0;right:0;z-index:15;bottom:calc(70px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;padding:10px 14px;background:linear-gradient(transparent,var(--page) 35%)}
+.homeacts .btn{min-height:54px;border-radius:99px;flex:1;max-width:260px;box-shadow:0 8px 20px -10px #1e3a8a90}
+.homeacts .btn.ghost{flex:0 0 auto;padding:0 20px;background:#fff}
+.say{font-weight:700;font-size:17px;margin-top:10px}
+.say.zero{color:var(--dim)}
+.bal .lbl:empty{display:none}
+.bottom .btn{flex-direction:column;gap:0;line-height:1.15}
+.bottom .btn small{font-size:13.5px;font-weight:600;opacity:.9}
+.ledger .run{display:block;margin-top:1px}
+.hint.tiny{font-size:14px;margin:4px 2px 6px}
+.guide{background:#fff;border:1.5px dashed var(--line);border-radius:18px;padding:14px 18px}
+.guide h2{margin:0 0 6px;font-size:19px}
+.guide ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.cashacts{display:flex;gap:10px;margin:12px 0 4px}.cashacts .btn{flex:1}
+#toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+body.withtabs #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+.acts .btn{font-size:15.5px}
