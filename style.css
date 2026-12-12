@@ -100,3 +100,49 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .print-only{display:none}
 /* printing one statement: only the statement shows */
 @media print{body.printing>*:not(.print-only){display:none!important}body.printing .print-only{display:block!important;padding:10px}}
+
+/* v2: customers and suppliers, pay-by dates, calculator, reports, shop QR */
+.seg.kinds{margin:2px 0 12px}
+.seg .n{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:#e3e9f1;color:var(--ink);font-size:13px;line-height:20px}
+.seg button.on .n{background:var(--ink);color:#fff}
+.duebox{background:#fff;border:1.5px solid #f0c2c2;border-radius:16px;padding:10px 12px;margin:0 0 12px}
+.duebox h2{font-size:18px;margin:0 0 6px;color:var(--due);display:flex;align-items:center;gap:6px}
+.duebox h2 .n{background:var(--due);color:#fff;border-radius:99px;font-size:13px;padding:0 8px}
+.duerow{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid #f3f4f6;padding:9px 2px;text-align:left;color:inherit;min-height:46px}
+.duerow:first-of-type{border-top:0}
+.duerow span{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duerow small{color:var(--dim);font-size:14px}
+.duerow small.late{color:var(--due);font-weight:700}
+.duerow b{font-variant-numeric:tabular-nums}
+.promise{margin-top:6px;font-size:15px;color:var(--dim)}
+.promise b{color:var(--text)}
+.promise.late,.promise.late b{color:var(--due)}
+.link{background:none;border:0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;min-height:40px;font-size:15px}
+.ops{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.ops button{min-height:46px;border-radius:12px;border:1.5px solid #c9d2de;background:#f8fafc;font-size:22px;font-weight:700;color:var(--ink)}
+.ops button:active{background:#e3e9f1}
+.calc{margin:6px 2px 0;color:var(--dim);font-size:15px;min-height:1.4em}
+.calc b{color:var(--text);font-size:19px}
+textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #c9d2de;border-radius:12px;padding:10px 12px;resize:vertical;color:var(--text)}
+.rh{font-size:18px;margin:16px 0 6px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.panel h2{font-size:18px}
+.chart14{display:flex;align-items:flex-end;gap:4px;height:140px;padding-top:6px}
+.chart14 .col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:1px;position:relative;padding-bottom:18px}
+.chart14 i{display:block;width:45%;border-radius:3px 3px 0 0;min-height:1px}
+.chart14 i.g,.legend i.g{background:var(--due)}.chart14 i.r,.legend i.r{background:var(--got)}
+.chart14 span{position:absolute;bottom:0;font-size:11px;color:var(--dim)}
+.legend{font-size:14px;color:var(--dim);margin:8px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px}
+.legend i:first-child{margin-left:0}
+#toast button{background:none;border:0;color:var(--gold);font-weight:800;font-size:16px;text-decoration:underline;margin-left:8px;min-height:32px}
+.poster{text-align:center;border:3px solid var(--cover);border-radius:20px;padding:18px}
+.pshop{font:400 28px "Yeseva One",Georgia,serif;color:var(--cover);margin:0 0 10px}
+.pqr{display:inline-block;width:min(260px,70vw)}
+.pqr svg{width:100%;height:auto;display:block}
+.pscan{font-weight:800;font-size:18px;margin:10px 0 2px}
+.pupi{font-size:15px;color:var(--dim);margin:0}
+.papps{font-size:13px;color:var(--dim);margin:6px 0 0}
+@media print{.print-only .poster{border-width:4px;max-width:12cm;margin:2cm auto}.print-only .pqr{width:9cm}}
+#perSeg button{font-size:15px;padding:0 4px;white-space:nowrap}
+@media(max-width:360px){#perSeg button{font-size:13.5px}}
