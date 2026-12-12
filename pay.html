@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UPI payment request</title>
+<meta name="theme-color" content="#8e1b1b">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--cover:#8e1b1b;--gold:#e9c46a;--ink:#1e3a8a;--text:#1d2433;--dim:#5d6575}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 Mukta,"Mukta Mahee",system-ui,sans-serif;color:var(--text);background:#fffdf8;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.cover{width:100%;background:linear-gradient(var(--cover),#7a1515);color:var(--gold);text-align:center;padding:18px 16px 46px}
+.cover small{display:block;color:#f3dfae}
+.cover h1{margin:4px 0 0;font-size:24px;line-height:1.2;overflow-wrap:anywhere}
+.card{background:#fff;border:1.5px solid #dfe3ea;border-radius:22px;margin:-32px 16px 16px;padding:20px;max-width:420px;width:calc(100% - 32px);text-align:center;box-shadow:0 14px 30px -18px #1e3a8a70}
+.amt{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.to{color:var(--dim);margin:2px 0 14px;overflow-wrap:anywhere}
+.to b{color:var(--text)}
+.pay{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:19px;text-decoration:none;margin:6px 0 16px}
+#qr{display:inline-block;background:#fff;padding:10px;border:1.5px solid #dfe3ea;border-radius:14px;line-height:0}
+#qr svg{width:220px;height:220px}
+.hint{color:var(--dim);font-size:14.5px;margin:12px 0 0}
+.warn{background:#fff7e0;border:1.5px solid #f2d68a;border-radius:12px;padding:10px 12px;font-size:14.5px;text-align:left;margin-top:14px}
+.copy{border:1.5px solid #c9d2de;background:#fff;border-radius:10px;min-height:40px;padding:4px 12px;font:inherit;font-size:15px;cursor:pointer;margin-left:6px}
+.bad{color:#b91c1c;font-weight:700}
+</style>
+</head>
+<body>
+<div class="cover"><small id="req">Payment request from</small><h1 id="pn">—</h1></div>
+<div class="card" id="card">
+  <div class="amt" id="am"></div>
+  <p class="to" id="to"></p>
+  <a class="pay" id="payBtn" href="#">Pay with a UPI app</a>
+  <div id="qr" role="img" aria-label="UPI QR code"></div>
+  <p class="hint" id="scan">Or scan this QR code from any UPI app.</p>
+  <p class="warn" id="warn">Before paying, check that the name your UPI app shows is the shop you expect. This page was made from the link you received.</p>
+</div>
+<script src="qrcode.js"></script>
+<script>
+'use strict';
+const W={req:['Payment request from','भुगतान का अनुरोध','ਭੁਗਤਾਨ ਦੀ ਬੇਨਤੀ'],pay:['Pay with a UPI app','UPI ऐप से भुगतान करें','UPI ਐਪ ਨਾਲ ਭੁਗਤਾਨ ਕਰੋ'],
+ scan:['Or scan this QR code from any UPI app.','या किसी भी UPI ऐप से यह QR कोड स्कैन करें।','ਜਾਂ ਕਿਸੇ ਵੀ UPI ਐਪ ਨਾਲ ਇਹ QR ਕੋਡ ਸਕੈਨ ਕਰੋ।'],
+ warn:['Before paying, check that the name your UPI app shows is the shop you expect. This page was made from the link you received.','भुगतान से पहले देख लें कि UPI ऐप में वही दुकान का नाम दिख रहा है। यह पेज आपको मिले लिंक से बना है।','ਭੁਗਤਾਨ ਤੋਂ ਪਹਿਲਾਂ ਵੇਖ ਲਓ ਕਿ UPI ਐਪ ਵਿੱਚ ਉਹੀ ਦੁਕਾਨ ਦਾ ਨਾਮ ਦਿਸ ਰਿਹਾ ਹੈ। ਇਹ ਪੇਜ ਤੁਹਾਨੂੰ ਮਿਲੇ ਲਿੰਕ ਤੋਂ ਬਣਿਆ ਹੈ।'],
+ to:['To UPI ID','UPI ID पर','UPI ID ਤੇ'],copy:['Copy','कॉपी','ਕਾਪੀ'],copied:['Copied','कॉपी हो गया','ਕਾਪੀ ਹੋ ਗਿਆ'],
+ broken:['This payment link is incomplete. Ask the shop to send it again.','यह पेमेंट लिंक अधूरा है। दुकान से दोबारा भेजने को कहें।','ਇਹ ਪੇਮੈਂਟ ਲਿੰਕ ਅਧੂਰਾ ਹੈ। ਦੁਕਾਨ ਨੂੰ ਦੁਬਾਰਾ ਭੇਜਣ ਲਈ ਕਹੋ।']};
+const p=new URLSearchParams(location.hash.slice(1));
+const li=Math.max(0,['en','hi','pa'].indexOf(p.get('l')));document.documentElement.lang=['en','hi','pa'][li];
+const T=k=>W[k][li]||W[k][0];
+const $=id=>document.getElementById(id);
+const pa=(p.get('pa')||'').trim(),pn=(p.get('pn')||'').slice(0,50),am=parseFloat(p.get('am')||''),tn=(p.get('tn')||'').slice(0,60);
+const okUpi=/^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,63}$/.test(pa);
+$('req').textContent=T('req');$('scan').textContent=T('scan');$('warn').textContent=T('warn');$('payBtn').textContent=T('pay');
+if(!okUpi||!(am>0)||am>1e9){
+  $('pn').textContent=pn||'—';$('card').innerHTML='<p class="bad">'+T('broken')+'</p>';
+}else{
+  $('pn').textContent=pn||pa;
+  $('am').textContent='₹'+am.toLocaleString('en-IN',{minimumFractionDigits:am%1?2:0,maximumFractionDigits:2});
+  const toEl=$('to');toEl.textContent=T('to')+' ';const b=document.createElement('b');b.textContent=pa;toEl.appendChild(b);
+  const cp=document.createElement('button');cp.className='copy';cp.textContent=T('copy');cp.onclick=()=>navigator.clipboard.writeText(pa).then(()=>cp.textContent=T('copied')).catch(()=>{});toEl.appendChild(cp);
+  // the standard UPI deep link: every UPI app (GPay, PhonePe, Paytm, BHIM) understands it
+  const q=new URLSearchParams({pa,pn:pn||pa,am:am.toFixed(2),cu:'INR'});if(tn)q.set('tn',tn);
+  const upi='upi://pay?'+q.toString().replace(/\+/g,'%20');
+  $('payBtn').href=upi;
+  try{const qr=qrcode(0,'M');qr.addData(upi);qr.make();$('qr').innerHTML=qr.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){$('qr').hidden=true;$('scan').hidden=true}
+}
+</script>
+</body>
+</html>

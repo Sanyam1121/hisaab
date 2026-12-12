@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hisaab – free khata book for your shop</title>
+<meta name="description" content="A free khata (credit book) for shops. Record udhaar and payments, see who owes what, and send WhatsApp reminders with a UPI payment link. Works offline. English, हिंदी, ਪੰਜਾਬੀ.">
+<meta name="theme-color" content="#8e1b1b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&family=Mukta+Mahee:wght@400;500;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="cover">
+  <button class="icon back" id="backBtn" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15.4 4.6L8 12l7.4 7.4L14 20.8 5.2 12 14 3.2z"/></svg></button>
+  <div class="ttl"><span class="brand" id="brand">Hisaab</span><span class="shop" id="shopName"></span></div>
+  <button class="icon" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm7.4-2.5a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5z"/></svg></button>
+</header>
+
+<main id="app"></main>
+
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="lock" class="lock" hidden></div>
+<div id="toast" role="status"></div>
+<script src="qrcode.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
