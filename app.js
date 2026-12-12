@@ -144,6 +144,14 @@ needUpi:['Add your UPI ID in Settings first.','पहले सेटिंग�
 printQr:['Print QR','QR प्रिंट करें','QR ਪ੍ਰਿੰਟ ਕਰੋ'],
 tools:['Tools','टूल','ਟੂਲ'],
 mergeName:['Name','नाम','ਨਾਮ'],
+addPhoto:['📷 Add bill photo','📷 बिल की फ़ोटो जोड़ें','📷 ਬਿੱਲ ਦੀ ਫ਼ੋਟੋ ਜੋੜੋ'],
+maxPhotos:['Up to 3 photos per entry','एक एंट्री में 3 फ़ोटो तक','ਇੱਕ ਐਂਟਰੀ ਵਿੱਚ 3 ਫ਼ੋਟੋਆਂ ਤੱਕ'],
+photoBad:['That photo could not be opened. Try another one.','यह फ़ोटो नहीं खुली। दूसरी आज़माएँ।','ਇਹ ਫ਼ੋਟੋ ਨਹੀਂ ਖੁੱਲ੍ਹੀ। ਹੋਰ ਅਜ਼ਮਾਓ।'],
+sharePhoto:['Share','शेयर करें','ਸ਼ੇਅਰ ਕਰੋ'],
+close:['Close','बंद करें','ਬੰਦ ਕਰੋ'],
+removePhoto:['Remove photo','फ़ोटो हटाएँ','ਫ਼ੋਟੋ ਹਟਾਓ'],
+billPhoto:['Bill photo','बिल की फ़ोटो','ਬਿੱਲ ਦੀ ਫ਼ੋਟੋ'],
+backupSaved:['Backup saved ({size})','बैकअप सेव हो गया ({size})','ਬੈਕਅੱਪ ਸੇਵ ਹੋ ਗਿਆ ({size})'],
 supMsg:['Namaste {name} ji, this is {shop}. Our account with you:\n{lines}\nBalance: {bal}','नमस्ते {name} जी, {shop} से। आपके साथ हमारा हिसाब:\n{lines}\nबाकी: {bal}','ਸਤ ਸ੍ਰੀ ਅਕਾਲ {name} ਜੀ, {shop} ਤੋਂ। ਤੁਹਾਡੇ ਨਾਲ ਸਾਡਾ ਹਿਸਾਬ:\n{lines}\nਬਾਕੀ: {bal}']
 };
 const LANGS=[['en','English'],['hi','हिंदी'],['pa','ਪੰਜਾਬੀ']];
@@ -179,6 +187,43 @@ const initial=n=>[...n.trim()][0]?.toUpperCase()||'?';
 function balLabel(b){return b>0?['due',T('toCollect')]:b<0?['got',T('adv')]:['zero',T('settled')]}
 function cleanPhone(p){let d=String(p||'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d}
 const okUpi=u=>/^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,63}$/.test(u);
+
+/* ---------- bill photos: shrunk to ~150 KB JPEGs, kept in IndexedDB, referenced by id from the entry ---------- */
+const PDB=new Promise((res,rej)=>{const r=indexedDB.open('hisaab-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function pTx(mode,fn){const db=await PDB;return new Promise((res,rej)=>{const tx=db.transaction('p',mode);let out;const q=fn(tx.objectStore('p'));if(q)q.onsuccess=()=>{out=q.result};tx.oncomplete=()=>res(out);tx.onerror=()=>rej(tx.error)})}
+const photoGet=id=>pTx('readonly',st=>st.get(id));
+const photoPut=(id,blob)=>pTx('readwrite',st=>st.put(blob,id));
+const photoKeys=()=>pTx('readonly',st=>st.getAllKeys());
+const photoDel=id=>pTx('readwrite',st=>st.delete(id));
+async function shrinkPhoto(file){
+  let img;
+  try{img=await createImageBitmap(file,{imageOrientation:'from-image'})}
+  catch(e){img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+  const w=img.width,h=img.height,k=Math.min(1,1400/Math.max(w,h)),cv=document.createElement('canvas');
+  cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+  const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
+  return new Promise(res=>cv.toBlob(res,'image/jpeg',.72));
+}
+// photos no entry points to any more (deleted entries, cancelled forms) are cleared out after a while
+async function gcPhotos(){try{const used=new Set(D.ents.flatMap(e=>e.ph||[]));for(const k of await photoKeys())if(!used.has(k))await photoDel(k)}catch(e){}}
+const blobToData=b=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(b)});
+const dataToBlob=d=>fetch(d).then(r=>r.blob());
+const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function viewPhoto(id,title){
+  const b=await photoGet(id);if(!b)return;const url=URL.createObjectURL(b);
+  const v=document.createElement('div');v.className='viewer';v.setAttribute('role','dialog');v.setAttribute('aria-label',T('billPhoto'));
+  v.innerHTML='<img alt="'+esc(T('billPhoto'))+'"><div class="vbar"><button class="btn ghost" data-a="share">'+T('sharePhoto')+'</button><button class="btn" data-a="close">'+T('close')+'</button></div>';
+  v.querySelector('img').src=url;document.body.appendChild(v);
+  const close=()=>{v.remove();URL.revokeObjectURL(url)};
+  v.onclick=async e=>{
+    const a=e.target.dataset&&e.target.dataset.a;
+    if(a==='close'||e.target===v)close();
+    if(a==='share'){const f=new File([b],'bill-'+(title||'photo').replace(/[^\w-]+/g,'_')+'.jpg',{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:title||''})}catch(err){}}
+      else{const l=document.createElement('a');l.href=url;l.download=f.name;l.click()}}
+  };
+  v.querySelector('[data-a=close]').focus();
+}
 
 /* ---------- helpers for customers and suppliers ---------- */
 const kindOf=c=>c&&c.kind==='s'?'s':'c';
@@ -307,7 +352,7 @@ function custView(id){
     '<div class="big '+cls+'">'+(b?rupees(b):'₹0')+'</div><div class="lbl '+cls+'">'+lbl+'</div>'+promise+
     '<div class="acts">'+(k==='c'?'<button class="btn wa" id="remind">'+T('remind')+'</button>':'')+'<button class="btn ghost" id="stmt">'+T('statement')+'</button>'+(c.phone?'<a class="btn ghost" href="tel:+91'+esc(c.phone)+'">'+T('call')+'</a>':'')+'<button class="btn ghost" id="editC">'+T('editCust')+'</button></div></div>'+
     (ents.length?'<table class="ledger"><thead><tr><th>'+T('entryCol')+'</th><th>'+T('gaveCol')+'</th><th>'+T('gotCol')+'</th></tr></thead><tbody>'+
-      rows.map(({e,run})=>'<tr data-e="'+e.id+'"><td><span class="note">'+(e.note?esc(e.note):'—')+'</span><span class="dt">'+fmtDate(e.date)+'</span></td><td class="'+(k==='c'?'due':'got')+'">'+(e.t==='gave'?rupees(e.amt):'')+'</td><td class="'+(k==='c'?'got':'due')+'">'+(e.t==='got'?rupees(e.amt):'')+'<span class="run" style="display:block">'+T('balCol')+' '+(owed(run,k)<0?'−':'')+rupees(run)+'</span></td></tr>').join('')+'</tbody></table>'
+      rows.map(({e,run})=>'<tr data-e="'+e.id+'"><td><span class="note">'+(e.note?esc(e.note):'—')+(e.ph&&e.ph.length?' <span class="cam" title="'+esc(T('billPhoto'))+'">📷</span>':'')+'</span><span class="dt">'+fmtDate(e.date)+'</span></td><td class="'+(k==='c'?'due':'got')+'">'+(e.t==='gave'?rupees(e.amt):'')+'</td><td class="'+(k==='c'?'got':'due')+'">'+(e.t==='got'?rupees(e.amt):'')+'<span class="run" style="display:block">'+T('balCol')+' '+(owed(run,k)<0?'−':'')+rupees(run)+'</span></td></tr>').join('')+'</tbody></table>'
       :'<p class="empty">'+T('noEntries')+'</p>')+
     (k==='c'?'<div class="bottom"><button class="btn gave" id="gaveB">'+T('gave')+'</button><button class="btn gotb" id="gotB">'+T('got')+'</button></div>'
            :'<div class="bottom"><button class="btn gave" id="gotB">'+T('gotGoods')+'</button><button class="btn gotb" id="gaveB">'+T('paidThem')+'</button></div>');
@@ -337,8 +382,27 @@ function entryForm(c,t,ent){
     '<p class="calc" id="calcOut">'+T('calcHint')+'</p>'+
     '<label for="eNote">'+T('note').split('(')[0].trim()+'</label><input id="eNote" maxlength="80" placeholder="'+esc(T('note'))+'" value="'+esc(ent?ent.note:'')+'">'+
     '<label for="eDate">'+T('date')+'</label><input id="eDate" type="date" max="'+todayISO()+'" value="'+(ent?ent.date:todayISO())+'">'+
+    '<div class="photos" id="phList"></div><label class="btn ghost full phadd" id="phAdd">'+T('addPhoto')+'<input type="file" id="phIn" accept="image/*" hidden></label>'+
     '<div class="row" style="margin-top:16px">'+(ent?'<button class="btn danger" id="eDel">'+T('del')+'</button>':'')+'<span style="flex:1"></span><button class="btn ghost" id="eCancel">'+T('cancel')+'</button><button class="btn '+tone(type)+'" id="eSave">'+T('save')+'</button></div>',()=>{
       let tt=type;
+      const phs=ent&&ent.ph?[...ent.ph]:[],urls=[];
+      const drawPh=async()=>{
+        urls.splice(0).forEach(u=>URL.revokeObjectURL(u));
+        const html=[];
+        for(const id of phs){const b=await photoGet(id);if(!b)continue;const u=URL.createObjectURL(b);urls.push(u);html.push('<span class="ph"><img src="'+u+'" alt="'+esc(T('billPhoto'))+'" data-view="'+id+'"><button type="button" data-rm="'+id+'" aria-label="'+esc(T('removePhoto'))+'">×</button></span>')}
+        $('phList').innerHTML=html.join('');$('phAdd').hidden=phs.length>=3;
+      };
+      drawPh();
+      $('phIn').onchange=async()=>{
+        const f=$('phIn').files[0];$('phIn').value='';if(!f)return;
+        if(phs.length>=3)return toast(T('maxPhotos'));
+        try{const b=await shrinkPhoto(f);const id='p'+uid();await photoPut(id,b);phs.push(id);drawPh()}catch(e){toast(T('photoBad'))}
+      };
+      $('phList').onclick=e=>{
+        const rm=e.target.dataset.rm,vw=e.target.dataset.view;
+        if(rm){phs.splice(phs.indexOf(rm),1);drawPh()}
+        if(vw)viewPhoto(vw,c.name);
+      };
       const seg=()=>{if($('tSeg'))$('tSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===tt));$('eSave').className='btn '+tone(tt)};seg();
       if($('tSeg'))$('tSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tt=b.dataset.t;seg()}};
       const amt=$('eAmt'),out=$('calcOut');
@@ -355,7 +419,8 @@ function entryForm(c,t,ent){
         const v=safeCalc(amt.value),paise=Math.round(v*100);
         if(!(paise>0)||paise>1e11)return toast(T('enterAmount'));
         const date=$('eDate').value||todayISO(),note=$('eNote').value.trim().slice(0,80);
-        if(ent)Object.assign(ent,{t:tt,amt:paise,date,note});else D.ents.push({id:uid(),cid:c.id,t:tt,amt:paise,note,date,at:Date.now()});
+        const ph=phs.length?[...phs]:undefined;
+        if(ent){Object.assign(ent,{t:tt,amt:paise,date,note});if(ph)ent.ph=ph;else delete ent.ph}else D.ents.push({id:uid(),cid:c.id,t:tt,amt:paise,note,date,at:Date.now(),...(ph?{ph}:{})});
         if(c.promise&&owed(balance(c.id),'c')<=0)delete c.promise;   // paid up: the promise is kept
         save();closeSheet();toast(T('saved'));route();
       };
@@ -476,7 +541,9 @@ $('setBtn').onclick=()=>{
         const f=$('rsFile').files[0];if(!f)return;
         try{const d=JSON.parse(await f.text());if(!Array.isArray(d.custs)||!Array.isArray(d.ents))throw 0;
           if(!confirm(T('restoreQ',{n:d.custs.length})))return;
-          D=Object.assign({},DEF,d);save();closeSheet();go('');toast(T('restored'));
+          const photos=d.photos||{};delete d.photos;
+          for(const [id,data] of Object.entries(photos)){try{await photoPut(id,await dataToBlob(data))}catch(e){}}
+          D=Object.assign({},DEF,d);save();closeSheet();go('');toast(T('restored'));gcPhotos();
         }catch(e){toast(T('badBackup'))}
       };
       $('pinB').onclick=()=>{if(D.pin){D.pin=null;save();closeSheet();toast(T('saved'))}else{closeSheet();setPinFlow()}};
@@ -484,7 +551,11 @@ $('setBtn').onclick=()=>{
     });
 };
 async function saveBackup(){
-  const name='hisaab-backup-'+todayISO()+'.json',blob=new Blob([JSON.stringify(D)],{type:'application/json'});
+  // the backup is the only other copy, so bill photos go in it too
+  const photos={};
+  for(const id of new Set(D.ents.flatMap(e=>e.ph||[]))){const b=await photoGet(id).catch(()=>null);if(b)photos[id]=await blobToData(b)}
+  const name='hisaab-backup-'+todayISO()+'.json',blob=new Blob([JSON.stringify(Object.keys(photos).length?{...D,photos}:D)],{type:'application/json'});
+  setTimeout(()=>toast(T('backupSaved',{size:fmtSize(blob.size)})),400);
   const file=new File([blob],name,{type:'application/json'});
   // on phones, the share sheet lets the owner send it straight to WhatsApp or Drive
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});D.lastBackup=Date.now();save();route();return}catch(e){if(e.name==='AbortError')return}}
@@ -520,5 +591,5 @@ function closeSheet(){$('modal').hidden=true;$('sheet').innerHTML='';lastFocus&&
 $('modal').onclick=e=>{if(e.target===$('modal'))closeSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeSheet()});
 
-route();lockNow();
+route();lockNow();setTimeout(gcPhotos,20000);
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

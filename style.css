@@ -146,3 +146,15 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #c9d2de;borde
 @media print{.print-only .poster{border-width:4px;max-width:12cm;margin:2cm auto}.print-only .pqr{width:9cm}}
 #perSeg button{font-size:15px;padding:0 4px;white-space:nowrap}
 @media(max-width:360px){#perSeg button{font-size:13.5px}}
+
+/* bill photos */
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.photos:empty{display:none}
+.photos .ph{position:relative}
+.photos img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1.5px solid var(--line);cursor:zoom-in;display:block}
+.photos button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--due);color:#fff;font-size:18px;line-height:1;font-weight:800;cursor:pointer}
+.phadd{margin-top:12px;cursor:pointer;font-size:16px}
+.cam{font-size:14px}
+.viewer{position:fixed;inset:0;z-index:80;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:12px}
+.viewer img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:8px;background:#fff}
+.vbar{display:flex;gap:10px}

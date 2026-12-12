@@ -11,6 +11,7 @@ A free khata (credit book) for shops, in English, हिंदी and ਪੰਜ�
 - "Will pay on" dates, and a home-screen list of who is due today or overdue
 - Reminder you can edit before sending, on WhatsApp or by SMS
 - Reports for today, 7 days, this month or all time, a 14-day chart, and an export for Excel
+- Bill photos on entries (shrunk to about 150 KB each, up to 3 per entry), shown full size and shareable; backups include them
 - Printable shop QR poster for your counter, Undo after deleting
 - Optional PIN lock, backup and restore, installable, works offline
 
