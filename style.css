@@ -241,3 +241,11 @@ body.withtabs #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 .verr{background:#fff7e0;border:1.5px solid #f2d68a;border-radius:12px;padding:10px 12px;font-size:15px}
 .vtype{gap:8px}.vtype input{flex:1;margin:0;min-width:0}
 .picklist{display:grid;gap:8px;max-height:50vh;overflow:auto}
+
+/* today line and quick filters on the khata list */
+.todayln{margin:-2px 0 10px;font-size:14px;font-weight:600;opacity:.85}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.fchips::-webkit-scrollbar{display:none}
+.fchips button{flex:none;min-height:38px;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.fchips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+body.hideamt .todayln{filter:blur(6px);user-select:none}

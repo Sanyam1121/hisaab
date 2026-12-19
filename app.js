@@ -25,6 +25,9 @@ fromOne:['from 1 customer','1 ग्राहक से','1 ਗਾਹਕ ਤੋ�
 search:['Search customer','ग्राहक खोजें','ਗਾਹਕ ਲੱਭੋ'],
 sortDue:['Most due','सबसे ज़्यादा बाकी','ਸਭ ਤੋਂ ਵੱਧ ਬਾਕੀ'],
 sortRecent:['Recent','हाल के','ਹਾਲੀਆ'],
+fAll:['All','सभी','ਸਾਰੇ'],fOwes:['Owes money','उधार बाकी','ਉਧਾਰ ਬਾਕੀ'],fOver:['Overdue','समय निकल गया','ਸਮਾਂ ਲੰਘ ਗਿਆ'],fClear:['Settled','हिसाब बराबर','ਹਿਸਾਬ ਬਰਾਬਰ'],fAdv:['Advance','एडवांस','ਐਡਵਾਂਸ'],
+todayLine:['Today: gave {g} on credit · got {r}','आज: {g} उधार दिया · {r} मिले','ਅੱਜ: {g} ਉਧਾਰ ਦਿੱਤਾ · {r} ਮਿਲੇ'],
+todayLineS:['Today: bought {g} on credit · paid {r}','आज: {g} उधार लिया · {r} चुकाए','ਅੱਜ: {g} ਉਧਾਰ ਲਿਆ · {r} ਚੁਕਾਏ'],
 sortName:['A–Z','नाम से','ਨਾਮ ਨਾਲ'],
 addCustomer:['+ Add customer','+ ग्राहक जोड़ें','+ ਗਾਹਕ ਜੋੜੋ'],
 newCustomer:['New customer','नया ग्राहक','ਨਵਾਂ ਗਾਹਕ'],
@@ -830,7 +833,7 @@ function safeCalc(str){
 let tab=D.tab==='s'?'s':'c';
 
 /* ---------- views ---------- */
-let cur=null,sortBy='due',query='';
+let cur=null,sortBy='due',query='',filt='all';
 function applyLang(){
   document.documentElement.lang=D.lang;document.title=T('brand')+' – khata';
   $('brand').textContent=T('brand');$('shopName').textContent=D.shop?D.shop.name:'';
@@ -874,6 +877,13 @@ function setupView(){
   };
 }
 
+// what happened today in this tab: credit given (or taken) and payments received (or made)
+function todayStrip(mine){
+  const ids=new Set(mine.map(c=>c.id)),d=todayISO();let g=0,r=0;
+  for(const e of D.ents)if(e.date===d&&ids.has(e.cid)){if(e.t==='gave')g+=e.amt;else r+=e.amt}
+  if(!g&&!r)return'';
+  return '<p class="todayln">'+T(tab==='c'?'todayLine':'todayLineS',{g:rupees(tab==='c'?g:r),r:rupees(tab==='c'?r:g)})+'</p>';
+}
 function homeView(){
   cur=null;chrome(false,'home');
   const mine=D.custs.filter(c=>kindOf(c)===tab),nC=D.custs.filter(c=>kindOf(c)==='c').length,nS=D.custs.length-nC;
@@ -887,18 +897,23 @@ function homeView(){
     '<div class="seg kinds" id="kindSeg"><button data-k="c" class="'+(tab==='c'?'on':'')+'">'+T('customers')+(nC?' <span class="n">'+nC+'</span>':'')+'</button><button data-k="s" class="'+(tab==='s'?'on':'')+'">'+T('suppliers')+(nS?' <span class="n">'+nS+'</span>':'')+'</button></div>'+
     (mine.length?'<div class="totals'+(adv?'':' one')+'"><div class="tot due"><small>'+(tab==='c'?T('custOwe'):T('youOweSup'))+'</small><b>'+rupees(big)+'</b><small>'+(tab==='c'?(nd===1?T('fromOne'):T('fromN',{n:nd})):(nd===1?T('toOne'):T('toN',{n:nd})))+'</small></div>'+(adv?'<div class="tot adv"><small>'+(tab==='c'?T('advanceHeld'):T('advPaid'))+'</small><b>'+rupees(adv)+'</b></div>':'')+'</div>':'')+
     (due.length?'<div class="duebox"><h2>📅 '+T('dueToday')+' <span class="n">'+due.length+'</span><button class="btn wa sm" id="remAll">'+T('remindAll')+'</button></h2>'+due.map(({c,o})=>'<button class="duerow" data-c="'+c.id+'"><span>'+esc(c.name)+'</span><small class="'+(c.promise<today?'late':'')+'">'+(c.promise<today?T('overdue')+' · ':'')+fmtDate(c.promise)+'</small><b class="due">'+rupees(o)+'</b></button>').join('')+'</div>':'')+
+    (mine.length?todayStrip(mine):'')+
+    (mine.length?'<div class="fchips" id="fchips">'+[['all','fAll'],['owes','fOwes']].concat(tab==='c'?[['over','fOver']]:[]).concat([['clear','fClear'],['adv','fAdv']]).map(([k,l])=>'<button data-f="'+k+'" aria-pressed="'+(filt===k)+'">'+T(l)+'</button>').join('')+'</div>':'')+
     (mine.length?'<div class="tools"><input id="q" type="search" placeholder="'+esc(T('search'))+'" aria-label="'+esc(T('search'))+'" value="'+esc(query)+'"><select id="sort" aria-label="Sort"><option value="due">'+T('sortDue')+'</option><option value="recent">'+T('sortRecent')+'</option><option value="name">'+T('sortName')+'</option></select></div>':'')+
     '<div id="clist"></div><div class="homeacts">'+(D.custs.length?'<button class="btn ghost" id="homeVoice">'+T('speakEntry')+'</button>':'')+'<button class="btn" id="addC">'+(tab==='c'?T('addCustomer'):T('addSupplier'))+'</button></div>';
   const draw=()=>{
     const q=query.trim().toLowerCase();
     let list=rows.filter(r=>!q||r.c.name.toLowerCase().includes(q)||(r.c.phone||'').includes(q));
+    if(filt==='owes')list=list.filter(r=>r.o>0);else if(filt==='over')list=list.filter(r=>r.o>0&&r.c.promise&&r.c.promise<today);
+    else if(filt==='clear')list=list.filter(r=>r.b===0);else if(filt==='adv')list=list.filter(r=>r.o<0);
     list.sort(sortBy==='name'?(a,b)=>a.c.name.localeCompare(b.c.name):sortBy==='recent'?(a,b)=>b.at-a.at:(a,b)=>b.o-a.o||b.at-a.at);
     $('clist').innerHTML=!mine.length?(tab==='c'?'<div class="guide"><h2>'+T('guideTitle')+'</h2><ol><li>'+esc(T('guide1',{btn:T('addCustomer')}))+'</li><li>'+esc(T('guide2',{btn:T('gave')}))+'</li><li>'+esc(T('guide3',{btn:T('got')}))+'</li></ol><p class="hint">'+T('guideS')+'</p></div>':'<p class="empty">'+T('noSuppliers')+'</p>'):!list.length?'<p class="empty">'+T('noMatch')+'</p>':
       list.map(({c,b,at})=>{const [cls,lbl]=balLabelK(b,tab);return '<button class="cust" data-c="'+c.id+'"><span class="av" style="background:'+avColor(c.name)+'">'+esc(initial(c.name))+'</span><span class="nm"><b>'+esc(c.name)+'</b><small>'+fmtDate(localISO(new Date(at)))+(c.promise&&tab==='c'&&owed(b,'c')>0?' · 📅 '+fmtDate(c.promise):'')+'</small></span><span class="amt '+cls+'"><b>'+(b?rupees(b):'₹0')+'</b><small>'+(c.limit&&tab==='c'&&b>c.limit?'⚠ '+T('overLimit'):lbl)+'</small></span></button>'}).join('');
   };
   draw();
   if($('q')){$('q').oninput=()=>{query=$('q').value;draw()};$('sort').value=sortBy;$('sort').onchange=()=>{sortBy=$('sort').value;draw()}}
-  $('kindSeg').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;tab=b.dataset.k;D.tab=tab;save();query='';homeView()};
+  $('kindSeg').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;tab=b.dataset.k;D.tab=tab;save();query='';filt='all';homeView()};
+  if($('fchips'))$('fchips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;$('fchips').querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
   $('app').querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>go('#c='+b.dataset.c)));
   $('clist').onclick=e=>{const b=e.target.closest('[data-c]');if(b)go('#c='+b.dataset.c)};
   $('addC').onclick=()=>custForm(null,tab);if($('homeVoice'))$('homeVoice').onclick=()=>voiceEntry(null);

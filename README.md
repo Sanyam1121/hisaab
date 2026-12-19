@@ -3,7 +3,8 @@
 A free khata (credit book) for shops, in English, हिंदी and ਪੰਜਾਬੀ.
 
 - Customers with running balances: "Gave on credit" and "Got payment" entries with notes and dates
-- Totals: how much to collect, and from how many customers
+- Totals: how much to collect, and from how many customers, plus a line for today's credit and payments
+- Quick filters on the list: owes money, overdue, settled, advance
 - WhatsApp reminder with a payment page link (UPI button and QR code) — `pay.html`
 - Statement per customer: send on WhatsApp or print / save as PDF
 - Customers and suppliers: track what customers owe you and what you owe wholesalers
