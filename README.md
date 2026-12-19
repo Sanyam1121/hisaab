@@ -2,6 +2,8 @@
 
 A free khata (credit book) for shops, in English, हिंदी and ਪੰਜਾਬੀ.
 
+- A short "How Hisaab works" guide on the home screen for new shops (and any time from Settings or the ❓ button)
+- When typing an amount, it shows what the balance will be after you save, plus quick +₹50 / +₹100 / +₹500 / +₹1,000 buttons
 - Customers with running balances: "Gave on credit" and "Got payment" entries with notes and dates
 - Totals: how much to collect, and from how many customers, plus a line for today's credit and payments
 - Quick filters on the list: owes money, overdue, settled, advance

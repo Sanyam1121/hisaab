@@ -249,3 +249,25 @@ body.withtabs #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 .fchips button{flex:none;min-height:38px;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .fchips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 body.hideamt .todayln{filter:blur(6px);user-select:none}
+
+/* help guide */
+.helpcard{background:#fff;border:2px solid var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.helpcard h2{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.helpcard .row{display:flex;gap:8px;margin-top:8px}.helpcard .row .btn{flex:1}
+.helpline{font-size:14px;color:var(--dim);margin:4px 0 0;line-height:1.5}
+.helpol{margin:6px 0 10px;padding-left:22px}.helpol li{margin:6px 0;line-height:1.45}
+.helph{font-size:15px;margin:10px 0 4px;color:var(--ink)}
+.helpul{list-style:none;margin:4px 0;padding:0}.helpul li{margin:5px 0;line-height:1.4}
+.helpul b{display:inline-block;min-width:52px}.helpul.plain li{color:var(--dim);font-size:14px}
+.hb{display:inline-block;padding:1px 8px;border-radius:6px;color:#fff;font-weight:700;font-size:13px}
+.hb.red{background:var(--due)}.hb.green{background:var(--got)}
+.helpchip{flex:none;min-height:38px;padding:6px 13px;border-radius:999px;border:1.5px dashed var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.setupwhat{font-size:16px;line-height:1.5;margin:4px 0 6px}
+/* entry form: quick amounts and the balance after this entry */
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.quick button{min-height:40px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.after{margin:4px 0 0;font-weight:700;font-size:15px;min-height:1.4em}
+.after.due{color:var(--due)}.after.got{color:var(--got)}.after.zero{color:var(--dim)}
+.ledger .dim{color:var(--dim);font-style:normal}
+body.hideamt .after{filter:blur(6px)}
+body.withtabs main{padding-bottom:calc(175px + env(safe-area-inset-bottom))}
