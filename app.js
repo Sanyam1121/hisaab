@@ -144,6 +144,9 @@ clear:['Clear','हटाएँ','ਹਟਾਓ'],
 dueToday:['Due today or overdue','आज या पहले से बाकी','ਅੱਜ ਜਾਂ ਪਹਿਲਾਂ ਤੋਂ ਬਾਕੀ'],
 overdue:['overdue','देर हो गई','ਦੇਰ ਹੋ ਗਈ'],
 calcHint:['You can add up: 120+45×2','जोड़ भी सकते हैं: 120+45×2','ਜੋੜ ਵੀ ਸਕਦੇ ਹੋ: 120+45×2'],
+calcMore:['Type the next number','अगला नंबर लिखें','ਅਗਲਾ ਨੰਬਰ ਲਿਖੋ'],
+calcBad:['This sum doesn\'t work. Check it or press C to start again.','यह जोड़ सही नहीं है। ठीक करें या C दबाकर फिर से शुरू करें।','ਇਹ ਜੋੜ ਸਹੀ ਨਹੀਂ ਹੈ। ਠੀਕ ਕਰੋ ਜਾਂ C ਦਬਾ ਕੇ ਫਿਰ ਸ਼ੁਰੂ ਕਰੋ।'],
+clearAmt:['Clear amount','रकम मिटाएँ','ਰਕਮ ਮਿਟਾਓ'],
 pickContact:['Pick from phone contacts','फ़ोन कॉन्टैक्ट से चुनें','ਫ਼ੋਨ ਕਾਂਟੈਕਟ ਤੋਂ ਚੁਣੋ'],
 reminderTitle:['Reminder for {name}','{name} के लिए रिमाइंडर','{name} ਲਈ ਰਿਮਾਈਂਡਰ'],
 reminderHint:['Check the message and change it if you like.','मैसेज देख लें, चाहें तो बदल दें।','ਮੈਸੇਜ ਵੇਖ ਲਓ, ਚਾਹੋ ਤਾਂ ਬਦਲ ਦਿਓ।'],
@@ -1033,7 +1036,7 @@ function entryForm(c,t,ent,pre){
   sheet('<h2>'+(ent?T('editEntry'):label(type))+' · '+esc(c.name)+'</h2>'+
     (ent?'<div class="seg" id="tSeg"><button data-t="'+(k==='s'?'got':'gave')+'">'+label(k==='s'?'got':'gave')+'</button><button data-t="'+(k==='s'?'gave':'got')+'">'+label(k==='s'?'gave':'got')+'</button></div>':'')+
     '<label for="eAmt">'+T('amount')+'</label><div class="amtwrap"><span>₹</span><input id="eAmt" class="amtin" type="text" inputmode="decimal" autocomplete="off" value="'+(ent?plain(ent.amt).replace(/,/g,''):pre.amt||'')+'"></div>'+
-    '<div class="ops" role="group" aria-label="Calculator"><button type="button" data-op="+">+</button><button type="button" data-op="−">−</button><button type="button" data-op="×">×</button><button type="button" data-op="÷">÷</button><button type="button" data-op="back" aria-label="Delete last character">⌫</button></div>'+
+    '<div class="ops" role="group" aria-label="Calculator"><button type="button" data-op="+">+</button><button type="button" data-op="−">−</button><button type="button" data-op="×">×</button><button type="button" data-op="÷">÷</button><button type="button" data-op="back" aria-label="Delete last character">⌫</button><button type="button" data-op="clear" class="clr" aria-label="'+esc(T('clearAmt'))+'">C</button></div>'+
     '<div class="quick" id="quickAmt" role="group" aria-label="'+esc(T('quickAmt'))+'">'+[50,100,500,1000].map(v=>'<button type="button" data-q="'+v+'">+₹'+v.toLocaleString('en-IN')+'</button>').join('')+'</div>'+
     '<p class="calc" id="calcOut">'+T('calcHint')+'</p><p class="after" id="afterOut"></p>'+
     '<label for="eNote">'+T('note').split('(')[0].trim()+'</label><input id="eNote" maxlength="80" placeholder="'+esc(T('note'))+'" value="'+esc(ent?ent.note:pre.note||'')+'">'+itemChips()+
@@ -1063,19 +1066,32 @@ function entryForm(c,t,ent,pre){
       if($('tSeg'))$('tSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tt=b.dataset.t;seg()}};
       const amt=$('eAmt'),out=$('calcOut');
       const afterLine=()=>{
-        const v=amt.value.trim(),r=v?safeCalc(v):0,p=isFinite(r)&&r>0?Math.round(r*100):0,el=$('afterOut');
+        const v=amt.value.trim().replace(/[+\-−×x*÷/]$/i,''),r=v?safeCalc(v):0,p=isFinite(r)&&r>0?Math.round(r*100):0,el=$('afterOut');
         if(!p){el.textContent='';el.className='after';return}
         let b=balance(c.id);if(ent)b-=ent.t==='gave'?ent.amt:-ent.amt;b+=tt==='gave'?p:-p;
         const o=owed(b,k),name=c.name,amtS=rupees(Math.abs(b));
         el.textContent=!b?T('willSettle',{name}):k==='s'?(o>0?T('willOweS',{name,amt:amtS}):T('willAdvS',{name,amt:amtS})):(o>0?T('willOwe',{name,amt:amtS}):T('willAdv',{name,amt:amtS}));
         el.className='after '+(!b?'zero':o>0?'due':'got');
       };
-      const preview=()=>{const v=amt.value.trim();if(/[+\-−×x*÷/]/i.test(v.replace(/^-/,''))){const r=safeCalc(v);out.innerHTML=isFinite(r)&&r>0?'= <b>'+rupees(Math.round(r*100))+'</b>':'…'}else out.textContent=T('calcHint');afterLine()};
-      $('quickAmt').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const v=amt.value.trim();amt.value=v?v+'+'+b.dataset.q:b.dataset.q;preview()};
+      const OPS=/[+\-−×x*÷/]$/i;
+      const preview=()=>{
+        const v=amt.value.trim();out.className='calc';
+        if(!v){out.textContent=T('calcHint');afterLine();return}
+        if(/[+\-−×x*÷/]/i.test(v.replace(/^-/,''))){
+          if(OPS.test(v)){const r=safeCalc(v.slice(0,-1));out.innerHTML=(isFinite(r)&&r>0?'= <b>'+rupees(Math.round(r*100))+'</b> · ':'')+T('calcMore')}
+          else{const r=safeCalc(v);if(isFinite(r)&&r>0)out.innerHTML='= <b>'+rupees(Math.round(r*100))+'</b>';else{out.textContent=T('calcBad');out.className='calc bad'}}
+        }else out.textContent=T('calcHint');
+        afterLine();
+      };
+      $('quickAmt').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const v=amt.value.trim();amt.value=!v?b.dataset.q:OPS.test(v)?v+b.dataset.q:v+'+'+b.dataset.q;preview()};
       amt.oninput=preview;
       $('app').ownerDocument.querySelector('.ops').onclick=e=>{
         const b=e.target.closest('[data-op]');if(!b)return;
-        if(b.dataset.op==='back')amt.value=amt.value.slice(0,-1);else amt.value+=b.dataset.op;
+        const op=b.dataset.op,v=amt.value.trim();
+        if(op==='back')amt.value=v.slice(0,-1);
+        else if(op==='clear')amt.value='';
+        else if(!v){if(op==='−')amt.value='−'}            // a sum can't start with + × ÷
+        else amt.value=OPS.test(v)?v.slice(0,-1)+op:v+op; // pressing a second sign replaces the first
         preview();amt.focus();
       };
       if($('chips'))$('chips').onclick=e=>{

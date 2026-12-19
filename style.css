@@ -118,10 +118,12 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .promise b{color:var(--text)}
 .promise.late,.promise.late b{color:var(--due)}
 .link{background:none;border:0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;min-height:40px;font-size:15px}
-.ops{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.ops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
 .ops button{min-height:46px;border-radius:12px;border:1.5px solid #c9d2de;background:#f8fafc;font-size:22px;font-weight:700;color:var(--ink)}
 .ops button:active{background:#e3e9f1}
-.calc{margin:6px 2px 0;color:var(--dim);font-size:15px;min-height:1.4em}
+.calc{margin:8px 2px 0;color:var(--dim);font-size:15px;min-height:1.4em}
+.calc.bad{color:var(--due);font-weight:600}
+.ops .clr{color:var(--due);font-size:18px}
 .calc b{color:var(--text);font-size:19px}
 textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #c9d2de;border-radius:12px;padding:10px 12px;resize:vertical;color:var(--text)}
 .rh{font-size:18px;margin:16px 0 6px}
@@ -264,8 +266,9 @@ body.hideamt .todayln{filter:blur(6px);user-select:none}
 .helpchip{flex:none;min-height:38px;padding:6px 13px;border-radius:999px;border:1.5px dashed var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .setupwhat{font-size:16px;line-height:1.5;margin:4px 0 6px}
 /* entry form: quick amounts and the balance after this entry */
-.quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-.quick button{min-height:40px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 2px}
+.quick button{min-height:44px;padding:4px 6px;border-radius:12px;border:1.5px solid #c9d2de;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.quick button:active{background:#e3e9f1}
 .after{margin:4px 0 0;font-weight:700;font-size:15px;min-height:1.4em}
 .after.due{color:var(--due)}.after.got{color:var(--got)}.after.zero{color:var(--dim)}
 .ledger .dim{color:var(--dim);font-style:normal}
