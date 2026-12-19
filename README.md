@@ -6,6 +6,10 @@ A free khata (credit book) for shops, in English, हिंदी and ਪੰਜ�
 - When typing an amount, it shows what the balance will be after you save, plus quick +₹50 / +₹100 / +₹500 / +₹1,000 buttons
 - Customers with running balances: "Gave on credit" and "Got payment" entries with notes and dates
 - Totals: how much to collect, and from how many customers, plus a line for today's credit and payments
+- "Pending N days" on customers whose oldest unpaid credit is 15+ days old, and a Slow payers filter (30+ days)
+- Share today's summary on WhatsApp: credit given, payments received, total to collect and the biggest dues
+- "Full ₹…" button when recording a payment, to settle the whole balance in one tap
+- Report: how old the money owed is (under 30, 30 to 60, over 60 days)
 - Quick filters on the list: owes money, overdue, settled, advance
 - WhatsApp reminder with a payment page link (UPI button and QR code) — `pay.html`
 - Statement per customer: send on WhatsApp or print / save as PDF

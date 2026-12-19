@@ -354,3 +354,19 @@ body{background-image:linear-gradient(90deg,transparent 30px,var(--margin) 30px,
 .sheet:has(#eSave.gave) .amtwrap input:focus-visible{outline-color:var(--due);outline-offset:1px}
 .sheet:has(#eSave.gotb) .amtwrap input:focus-visible{outline-color:var(--got);outline-offset:1px}
 .promise{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+
+/* new: pending days, slow payers, today's summary, full amount, ageing */
+.pend{font-weight:600;color:var(--dim)}.pend.mid{color:#b45309}.pend.old{color:var(--due)}
+.pendline{margin-top:6px;font-size:14.5px;font-weight:600;color:#b45309}
+.todayln{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.sharesum{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 12px;border-radius:99px;background:#e9f7ef;color:#0f6b3a;border:1px solid #c3e6d1;font-size:14px;font-weight:700;text-decoration:none;opacity:1}
+.fullamt{width:100%;margin-top:8px;min-height:46px;border-radius:14px;border:1.5px dashed var(--got);background:var(--gotBg);color:var(--got);font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.agebar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#f1f4f8;margin:8px 0 10px}
+.agebar i{display:block;height:100%}
+.a0{background:#f2b25c}.a1{background:#e0703a}.a2{background:var(--due)}
+.agelist{list-style:none;margin:0;padding:0}
+.agelist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #f0f2f6}
+.agelist li:first-child{border-top:0}
+.agelist li i{width:12px;height:12px;border-radius:3px;flex:none}
+.agelist li span{flex:1}.agelist li b{font-variant-numeric:tabular-nums}
+body.hideamt .agelist b,body.hideamt .fullamt{filter:blur(6px)}

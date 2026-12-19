@@ -46,7 +46,19 @@ willOweS:['After this, you will owe {name} {amt}','इसके बाद आप
 willAdvS:['After this, {name} will owe you {amt} (you paid extra)','इसके बाद {name} से {amt} लेने होंगे (आपने ज़्यादा दिया)','ਇਸ ਤੋਂ ਬਾਅਦ {name} ਤੋਂ {amt} ਲੈਣੇ ਹੋਣਗੇ (ਤੁਸੀਂ ਵੱਧ ਦਿੱਤਾ)'],
 quickAmt:['Quick add','जल्दी जोड़ें','ਜਲਦੀ ਜੋੜੋ'],
 setupWhat:['Write down who owes you money, send WhatsApp reminders with a UPI pay link, and see your daily cash. Free, and works without internet.','किससे कितने पैसे लेने हैं लिखें, UPI लिंक के साथ WhatsApp रिमाइंडर भेजें, और रोज़ का गल्ला देखें। मुफ़्त, और बिना इंटरनेट के भी चलता है।','ਕਿਸ ਤੋਂ ਕਿੰਨੇ ਪੈਸੇ ਲੈਣੇ ਹਨ ਲਿਖੋ, UPI ਲਿੰਕ ਨਾਲ WhatsApp ਰਿਮਾਈਂਡਰ ਭੇਜੋ, ਅਤੇ ਰੋਜ਼ ਦਾ ਗੱਲਾ ਦੇਖੋ। ਮੁਫ਼ਤ, ਅਤੇ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਵੀ ਚੱਲਦਾ ਹੈ।'],
-fAll:['All','सभी','ਸਾਰੇ'],fOwes:['Owes money','उधार बाकी','ਉਧਾਰ ਬਾਕੀ'],fOver:['Overdue','समय निकल गया','ਸਮਾਂ ਲੰਘ ਗਿਆ'],fClear:['Settled','हिसाब बराबर','ਹਿਸਾਬ ਬਰਾਬਰ'],fAdv:['Advance','एडवांस','ਐਡਵਾਂਸ'],
+fAll:['All','सभी','ਸਾਰੇ'],fSlow:['Slow payers','देर से देने वाले','ਦੇਰ ਨਾਲ ਦੇਣ ਵਾਲੇ'],
+pendDays:['Pending {n} days','{n} दिन से बाकी','{n} ਦਿਨਾਂ ਤੋਂ ਬਾਕੀ'],
+pendSince:['Oldest unpaid credit: {n} days ago','सबसे पुराना उधार: {n} दिन पहले','ਸਭ ਤੋਂ ਪੁਰਾਣਾ ਉਧਾਰ: {n} ਦਿਨ ਪਹਿਲਾਂ'],
+fullAmt:['Full {amt}','पूरे {amt}','ਪੂਰੇ {amt}'],
+shareDay:['Share today\'s summary','आज का हिसाब भेजें','ਅੱਜ ਦਾ ਹਿਸਾਬ ਭੇਜੋ'],
+sumTitle:['{shop}: hisaab for {date}','{shop}: {date} का हिसाब','{shop}: {date} ਦਾ ਹਿਸਾਬ'],
+sumGiven:['Credit given today: {amt}','आज उधार दिया: {amt}','ਅੱਜ ਉਧਾਰ ਦਿੱਤਾ: {amt}'],
+sumGot:['Payments received today: {amt}','आज पैसे मिले: {amt}','ਅੱਜ ਪੈਸੇ ਮਿਲੇ: {amt}'],
+sumTotal:['Total to collect: {amt} from {n} customers','कुल लेने हैं: {amt}, {n} ग्राहकों से','ਕੁੱਲ ਲੈਣੇ ਹਨ: {amt}, {n} ਗਾਹਕਾਂ ਤੋਂ'],
+sumTop:['Biggest dues:','सबसे ज़्यादा बाकी:','ਸਭ ਤੋਂ ਵੱਧ ਬਾਕੀ:'],
+rAge:['How old is the money owed','उधार कितना पुराना है','ਉਧਾਰ ਕਿੰਨਾ ਪੁਰਾਣਾ ਹੈ'],
+rAgeHint:['Money customers owe, by how long it has been unpaid. Old dues are harder to collect, so remind them first.','ग्राहकों का उधार, कितने समय से बाकी है उसके हिसाब से। पुराना उधार वसूलना मुश्किल होता है, पहले उन्हें याद दिलाएँ।','ਗਾਹਕਾਂ ਦਾ ਉਧਾਰ, ਕਿੰਨੇ ਸਮੇਂ ਤੋਂ ਬਾਕੀ ਹੈ ਉਸ ਹਿਸਾਬ ਨਾਲ। ਪੁਰਾਣਾ ਉਧਾਰ ਵਸੂਲਣਾ ਔਖਾ ਹੁੰਦਾ ਹੈ, ਪਹਿਲਾਂ ਉਹਨਾਂ ਨੂੰ ਯਾਦ ਕਰਾਓ।'],
+age1:['Under 30 days','30 दिन से कम','30 ਦਿਨਾਂ ਤੋਂ ਘੱਟ'],age2:['30 to 60 days','30 से 60 दिन','30 ਤੋਂ 60 ਦਿਨ'],age3:['Over 60 days','60 दिन से ज़्यादा','60 ਦਿਨਾਂ ਤੋਂ ਵੱਧ'],fOwes:['Owes money','उधार बाकी','ਉਧਾਰ ਬਾਕੀ'],fOver:['Overdue','समय निकल गया','ਸਮਾਂ ਲੰਘ ਗਿਆ'],fClear:['Settled','हिसाब बराबर','ਹਿਸਾਬ ਬਰਾਬਰ'],fAdv:['Advance','एडवांस','ਐਡਵਾਂਸ'],
 todayLine:['Today: gave {g} on credit · got {r}','आज: {g} उधार दिया · {r} मिले','ਅੱਜ: {g} ਉਧਾਰ ਦਿੱਤਾ · {r} ਮਿਲੇ'],
 todayLineS:['Today: bought {g} on credit · paid {r}','आज: {g} उधार लिया · {r} चुकाए','ਅੱਜ: {g} ਉਧਾਰ ਲਿਆ · {r} ਚੁਕਾਏ'],
 sortName:['A–Z','नाम से','ਨਾਮ ਨਾਲ'],
@@ -341,6 +353,17 @@ function fmtDate(iso){
   return new Date(iso+'T12:00').toLocaleDateString(LOC(),{day:'numeric',month:'short',year:iso.slice(0,4)===todayISO().slice(0,4)?undefined:'numeric'});
 }
 function balance(cid){let b=0;for(const e of D.ents)if(e.cid===cid)b+=e.t==='gave'?e.amt:-e.amt;return b}
+// customers only: match payments against the oldest credit first; returns the unpaid pieces with their dates
+function unpaidParts(cid){
+  const q=[];
+  for(const e of entsOf(cid)){
+    if(e.t==='gave')q.push({date:e.date,amt:e.amt});
+    else{let left=e.amt;while(left>0&&q.length){const x=q[0];const t=Math.min(x.amt,left);x.amt-=t;left-=t;if(!x.amt)q.shift()}}
+  }
+  return q;
+}
+const daysSince=iso=>Math.max(0,Math.round((new Date(todayISO()+'T12:00')-new Date(iso+'T12:00'))/864e5));
+function pendingDays(cid){const q=unpaidParts(cid);return q.length?daysSince(q[0].date):0}
 function lastAt(cid){let a=0;for(const e of D.ents)if(e.cid===cid&&e.at>a)a=e.at;return a}
 function entsOf(cid){return D.ents.filter(e=>e.cid===cid).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at-b.at)}
 const COLORS=['#1e3a8a','#8e1b1b','#0f766e','#7c3aed','#b45309','#be185d','#15803d','#334155'];
@@ -908,8 +931,15 @@ function setupView(){
 function todayStrip(mine){
   const ids=new Set(mine.map(c=>c.id)),d=todayISO();let g=0,r=0;
   for(const e of D.ents)if(e.date===d&&ids.has(e.cid)){if(e.t==='gave')g+=e.amt;else r+=e.amt}
-  if(!g&&!r)return'';
-  return '<p class="todayln">'+T(tab==='c'?'todayLine':'todayLineS',{g:rupees(tab==='c'?g:r),r:rupees(tab==='c'?r:g)})+'</p>';
+  const line=g||r?'<span>'+T(tab==='c'?'todayLine':'todayLineS',{g:rupees(tab==='c'?g:r),r:rupees(tab==='c'?r:g)})+'</span>':'';
+  if(tab!=='c')return line?'<p class="todayln">'+line+'</p>':'';
+  return '<div class="todayln">'+line+'<a class="sharesum" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(daySummary(mine,g,r))+'">📤 '+T('shareDay')+'</a></div>';
+}
+function daySummary(mine,g,r){
+  const due=mine.map(c=>({c,b:balance(c.id)})).filter(x=>x.b>0).sort((a,b)=>b.b-a.b);
+  const tot=due.reduce((a,x)=>a+x.b,0);
+  return [T('sumTitle',{shop:D.shop.name,date:new Date().toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}),'',T('sumGiven',{amt:rupees(g)}),T('sumGot',{amt:rupees(r)}),T('sumTotal',{amt:rupees(tot),n:due.length})]
+    .concat(due.length?['',T('sumTop')].concat(due.slice(0,5).map(x=>'• '+x.c.name+': '+rupees(x.b))):[]).join('\n');
 }
 function helpHtml(short){
   if(short)return '<ol class="helpol"><li>'+T('help1')+'</li><li><span class="hb red">'+T('gave')+'</span> '+T('help2')+'</li><li><span class="hb green">'+T('got')+'</span> '+T('help3')+'</li></ol>'+
@@ -923,7 +953,7 @@ function homeView(){
   cur=null;chrome(false,'home');
   const mine=D.custs.filter(c=>kindOf(c)===tab),nC=D.custs.filter(c=>kindOf(c)==='c').length,nS=D.custs.length-nC;
   let big=0,adv=0,nd=0;
-  const rows=mine.map(c=>{const b=owed(balance(c.id),tab);if(b>0){big+=b;nd++}else adv-=b;return{c,b:balance(c.id),o:b,at:lastAt(c.id)||c.created}});
+  const rows=mine.map(c=>{const b=owed(balance(c.id),tab);if(b>0){big+=b;nd++}else adv-=b;return{c,b:balance(c.id),o:b,at:lastAt(c.id)||c.created,pd:tab==='c'&&b>0?pendingDays(c.id):0}});
   const today=todayISO();
   const due=tab==='c'?rows.filter(r=>r.o>0&&r.c.promise&&r.c.promise<=today).sort((a,b)=>a.c.promise<b.c.promise?-1:1):[];
   const bannerDays=D.lastBackup?Math.floor((Date.now()-D.lastBackup)/864e5):null;
@@ -934,17 +964,17 @@ function homeView(){
     (due.length?'<div class="duebox"><h2>📅 '+T('dueToday')+' <span class="n">'+due.length+'</span><button class="btn wa sm" id="remAll">'+T('remindAll')+'</button></h2>'+due.map(({c,o})=>'<button class="duerow" data-c="'+c.id+'"><span>'+esc(c.name)+'</span><small class="'+(c.promise<today?'late':'')+'">'+(c.promise<today?T('overdue')+' · ':'')+fmtDate(c.promise)+'</small><b class="due">'+rupees(o)+'</b></button>').join('')+'</div>':'')+
     (!D.helpOff&&mine.length&&D.ents.length<8&&tab==='c'?'<div class="helpcard"><h2>'+T('helpTitle')+'</h2>'+helpHtml(1)+'<div class="row"><button class="btn ghost" id="helpMore">'+T('moreHelp')+'</button><button class="btn" id="helpClose">'+T('gotIt')+'</button></div></div>':'')+
     (mine.length?todayStrip(mine):'')+
-    (mine.length?'<div class="fchips" id="fchips">'+[['all','fAll'],['owes','fOwes']].concat(tab==='c'?[['over','fOver']]:[]).concat([['clear','fClear'],['adv','fAdv']]).map(([k,l])=>'<button data-f="'+k+'" aria-pressed="'+(filt===k)+'">'+T(l)+'</button>').join('')+'<button class="helpchip" id="helpChip">❓ '+T('helpBtn')+'</button></div>':'')+
+    (mine.length?'<div class="fchips" id="fchips">'+[['all','fAll'],['owes','fOwes']].concat(tab==='c'?[['over','fOver'],['slow','fSlow']]:[]).concat([['clear','fClear'],['adv','fAdv']]).map(([k,l])=>'<button data-f="'+k+'" aria-pressed="'+(filt===k)+'">'+T(l)+'</button>').join('')+'<button class="helpchip" id="helpChip">❓ '+T('helpBtn')+'</button></div>':'')+
     (mine.length?'<div class="tools"><input id="q" type="search" placeholder="'+esc(T('search'))+'" aria-label="'+esc(T('search'))+'" value="'+esc(query)+'"><select id="sort" aria-label="Sort"><option value="due">'+T('sortDue')+'</option><option value="recent">'+T('sortRecent')+'</option><option value="name">'+T('sortName')+'</option></select></div>':'')+
     '<div id="clist"></div><div class="homeacts">'+(D.custs.length?'<button class="btn ghost" id="homeVoice">'+T('speakEntry')+'</button>':'')+'<button class="btn" id="addC">'+(tab==='c'?T('addCustomer'):T('addSupplier'))+'</button></div>';
   const draw=()=>{
     const q=query.trim().toLowerCase();
     let list=rows.filter(r=>!q||r.c.name.toLowerCase().includes(q)||(r.c.phone||'').includes(q));
-    if(filt==='owes')list=list.filter(r=>r.o>0);else if(filt==='over')list=list.filter(r=>r.o>0&&r.c.promise&&r.c.promise<today);
+    if(filt==='owes')list=list.filter(r=>r.o>0);else if(filt==='slow')list=list.filter(r=>r.pd>=30).sort((a,b)=>b.pd-a.pd);else if(filt==='over')list=list.filter(r=>r.o>0&&r.c.promise&&r.c.promise<today);
     else if(filt==='clear')list=list.filter(r=>r.b===0);else if(filt==='adv')list=list.filter(r=>r.o<0);
     list.sort(sortBy==='name'?(a,b)=>a.c.name.localeCompare(b.c.name):sortBy==='recent'?(a,b)=>b.at-a.at:(a,b)=>b.o-a.o||b.at-a.at);
     $('clist').innerHTML=!mine.length?(tab==='c'?'<div class="guide"><h2>'+T('guideTitle')+'</h2><ol><li>'+esc(T('guide1',{btn:T('addCustomer')}))+'</li><li>'+esc(T('guide2',{btn:T('gave')}))+'</li><li>'+esc(T('guide3',{btn:T('got')}))+'</li></ol><p class="hint">'+T('guideS')+'</p></div>':'<p class="empty">'+T('noSuppliers')+'</p>'):!list.length?'<p class="empty">'+T('noMatch')+'</p>':
-      list.map(({c,b,at})=>{const [cls,lbl]=balLabelK(b,tab);return '<button class="cust" data-c="'+c.id+'"><span class="av" style="background:'+avColor(c.name)+'">'+esc(initial(c.name))+'</span><span class="nm"><b>'+esc(c.name)+'</b><small>'+fmtDate(localISO(new Date(at)))+(c.promise&&tab==='c'&&owed(b,'c')>0?' · 📅 '+fmtDate(c.promise):'')+'</small></span><span class="amt '+cls+'"><b>'+(b?rupees(b):'₹0')+'</b><small>'+(c.limit&&tab==='c'&&b>c.limit?'⚠ '+T('overLimit'):lbl)+'</small></span></button>'}).join('');
+      list.map(({c,b,at,pd})=>{const [cls,lbl]=balLabelK(b,tab);return '<button class="cust" data-c="'+c.id+'"><span class="av" style="background:'+avColor(c.name)+'">'+esc(initial(c.name))+'</span><span class="nm"><b>'+esc(c.name)+'</b><small>'+fmtDate(localISO(new Date(at)))+(c.promise&&tab==='c'&&owed(b,'c')>0?' · 📅 '+fmtDate(c.promise):'')+(pd>=15?' · <span class="pend'+(pd>=60?' old':pd>=30?' mid':'')+'">⏳ '+T('pendDays',{n:pd})+'</span>':'')+'</small></span><span class="amt '+cls+'"><b>'+(b?rupees(b):'₹0')+'</b><small>'+(c.limit&&tab==='c'&&b>c.limit?'⚠ '+T('overLimit'):lbl)+'</small></span></button>'}).join('');
   };
   draw();
   if($('q')){$('q').oninput=()=>{query=$('q').value;draw()};$('sort').value=sortBy;$('sort').onchange=()=>{sortBy=$('sort').value;draw()}}
@@ -998,7 +1028,7 @@ function custView(id){
   const rows=ents.map(e=>{run+=e.t==='gave'?e.amt:-e.amt;return{e,run}}).reverse();
   const promise=k==='c'&&owed(b,'c')>0?(c.promise?'<div class="promise'+(c.promise<today?' late':'')+'">📅 '+T('payBy')+': <b>'+fmtDate(c.promise)+'</b>'+(c.promise<today?' · '+T('overdue'):'')+' <button class="link" id="prSet">'+T('change')+'</button><button class="link" id="prClr">'+T('clear')+'</button></div>':'<button class="link" id="prSet">📅 '+T('setPayBy')+'</button>'):'';
   $('app').innerHTML='<div class="bal"><div class="row" style="align-items:flex-start"><span class="av" style="background:'+avColor(c.name)+'">'+esc(initial(c.name))+'</span><div style="flex:1;min-width:0"><h1 style="margin:0">'+esc(c.name)+'</h1><span class="ph">'+(k==='s'?T('suppliers').replace(/s$/,'')+' · ':'')+(c.phone?esc(c.phone.replace(/(\d{5})(\d{5})/,'$1 $2')):'')+'</span></div></div>'+
-    '<div class="say '+cls+'">'+esc(balSentence(b,k,c.name))+'</div><div class="big '+cls+'">'+(b?rupees(b):'₹0')+'</div><div class="lbl '+cls+'">'+(c.limit?' <span class="lim'+(b>c.limit?' over':'')+'">· '+T('limitShort')+' '+rupees(c.limit)+(b>c.limit?' ⚠':'')+'</span>':'')+'</div>'+promise+recCard(c)+
+    '<div class="say '+cls+'">'+esc(balSentence(b,k,c.name))+'</div><div class="big '+cls+'">'+(b?rupees(b):'₹0')+'</div><div class="lbl '+cls+'">'+(c.limit?' <span class="lim'+(b>c.limit?' over':'')+'">· '+T('limitShort')+' '+rupees(c.limit)+(b>c.limit?' ⚠':'')+'</span>':'')+'</div>'+(k==='c'&&b>0&&pendingDays(c.id)>=7?'<div class="pendline">⏳ '+T('pendSince',{n:pendingDays(c.id)})+'</div>':'')+promise+recCard(c)+
     '<div class="acts">'+(k==='c'?'<button class="btn wa" id="remind">💬 '+T('remind')+'</button>':'')+'<button class="btn ghost" id="stmt">📄 '+T('statement')+'</button>'+(c.phone?'<a class="btn ghost" href="tel:+91'+esc(c.phone)+'">📞 '+T('call')+'</a>':'')+'<button class="btn ghost" id="billB">'+T('makeBill')+'</button><button class="btn ghost" id="voiceB">'+T('voice')+'</button><button class="btn ghost" id="moreB">'+T('more')+'</button></div></div>'+
     (ents.length?'<p class="hint tiny">'+T('tapToEdit')+'</p><table class="ledger"><thead><tr><th>'+T('entryCol')+'</th><th>'+T('youGaveCol')+'</th><th>'+T('youGotCol')+'</th></tr></thead><tbody>'+
       rows.map(({e,run})=>'<tr data-e="'+e.id+'"><td><span class="note">'+(e.note?esc(e.note):'<i class="dim">'+(k==='s'?(e.t==='got'?T('gotGoods'):T('paidThem')):(e.t==='gave'?T('gave'):T('got')))+'</i>')+(e.ph&&e.ph.length?' <span class="cam" title="'+esc(T('billPhoto'))+'">📷</span>':'')+'</span><span class="dt">'+fmtDate(e.date)+'</span><span class="run">'+T('afterThis',{amt:(owed(run,k)<0?'−':'')+rupees(run)})+'</span></td><td class="'+(k==='c'?'due':'got')+'">'+(e.t==='gave'?rupees(e.amt):'')+'</td><td class="'+(k==='c'?'got':'due')+'">'+(e.t==='got'?rupees(e.amt):'')+'</td></tr>').join('')+'</tbody></table>'
@@ -1041,6 +1071,7 @@ function entryForm(c,t,ent,pre){
     '<label for="eAmt">'+T('amount')+'</label><div class="amtwrap"><span>₹</span><input id="eAmt" class="amtin" type="text" inputmode="decimal" autocomplete="off" value="'+(ent?plain(ent.amt).replace(/,/g,''):pre.amt||'')+'"></div>'+
     '<div class="ops" role="group" aria-label="Calculator"><button type="button" data-op="+">+</button><button type="button" data-op="−">−</button><button type="button" data-op="×">×</button><button type="button" data-op="÷">÷</button><button type="button" data-op="back" aria-label="Delete last character">⌫</button><button type="button" data-op="clear" class="clr" aria-label="'+esc(T('clearAmt'))+'">C</button></div>'+
     '<div class="quick" id="quickAmt" role="group" aria-label="'+esc(T('quickAmt'))+'">'+[50,100,500,1000].map(v=>'<button type="button" data-q="'+v+'">+₹'+v.toLocaleString('en-IN')+'</button>').join('')+'</div>'+
+    (()=>{const o=owed(balance(c.id),k),pays=k==='c'?type==='got':type==='gave';return !ent&&pays&&o>0?'<button type="button" class="fullamt" id="fullAmt" data-v="'+plain(o).replace(/,/g,'')+'">✓ '+T('fullAmt',{amt:rupees(o)})+'</button>':''})()+
     '<p class="calc" id="calcOut">'+T('calcHint')+'</p><p class="after" id="afterOut"></p>'+
     '<label for="eNote">'+T('note').split('(')[0].trim()+'</label><input id="eNote" maxlength="80" placeholder="'+esc(T('note'))+'" value="'+esc(ent?ent.note:pre.note||'')+'">'+itemChips()+
     '<label for="eDate">'+T('date')+'</label><input id="eDate" type="date" max="'+todayISO()+'" value="'+(ent?ent.date:todayISO())+'">'+
@@ -1089,6 +1120,7 @@ function entryForm(c,t,ent,pre){
         }else out.textContent=T('calcHint');
         afterLine();
       };
+      if($('fullAmt'))$('fullAmt').onclick=()=>{amt.value=$('fullAmt').dataset.v;preview()};
       $('quickAmt').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const v=amt.value.trim();amt.value=!v?b.dataset.q:OPS.test(v)?v+b.dataset.q:v+'+'+b.dataset.q;preview()};
       amt.oninput=preview;
       $('app').ownerDocument.querySelector('.ops').onclick=e=>{
@@ -1210,6 +1242,10 @@ function reportsView(){
     '<div class="panel"><h2>'+T('rLast14')+'</h2><div class="chart14" role="img" aria-label="'+esc(T('rLast14'))+'">'+per.map(p=>'<div class="col" title="'+fmtDate(p.day)+': '+T('gaveCol')+' '+rupees(p.g)+', '+T('gotCol')+' '+rupees(p.r)+'"><i class="g" style="height:'+(p.g/mx*100)+'%"></i><i class="r" style="height:'+(p.r/mx*100)+'%"></i><span>'+new Date(p.day+'T12:00').getDate()+'</span></div>').join('')+'</div>'+
     '<p class="legend"><i class="g"></i>'+T('rGiven')+' <i class="r"></i>'+T('rCollected')+'</p></div>'+
     '<div class="panel"><h2>'+T('rTop')+'</h2>'+(top.length?top.map(({c,b})=>'<button class="duerow" data-c="'+c.id+'"><span>'+esc(c.name)+'</span><small></small><b class="due">'+rupees(b)+'</b></button>').join(''):'<p class="hint">'+T('rNothing')+'</p>')+'</div>'+
+    (()=>{const b=[0,0,0];for(const c of D.custs)if(kindOf(c)==='c')for(const x of unpaidParts(c.id)){const d=daysSince(x.date);b[d<30?0:d<=60?1:2]+=x.amt}
+      const tot=b[0]+b[1]+b[2];if(!tot)return '';
+      return '<div class="panel"><h2>'+T('rAge')+'</h2><p class="hint">'+T('rAgeHint')+'</p><div class="agebar">'+b.map((v,i)=>v?'<i class="a'+i+'" style="width:'+(v/tot*100)+'%"></i>':'').join('')+'</div>'+
+        '<ul class="agelist">'+b.map((v,i)=>'<li><i class="a'+i+'"></i><span>'+T('age'+(i+1))+'</span><b>'+rupees(v)+'</b></li>').join('')+'</ul></div>'})()+
     '<button class="btn ghost full" id="xls">⬇ '+T('exportX')+'</button>';
   $('perSeg').onclick=e=>{const b=e.target.closest('[data-p]');if(b){period=b.dataset.p;reportsView()}};
   $('app').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go('#c='+b.dataset.c));
