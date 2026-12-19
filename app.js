@@ -76,6 +76,9 @@ editCust:['Edit details','जानकारी बदलें','ਜਾਣਕ�
 del:['Delete','हटाएँ','ਹਟਾਓ'],
 noEntries:['No entries yet. Use the buttons below.','अभी कोई एंट्री नहीं। नीचे के बटन इस्तेमाल करें।','ਹਾਲੇ ਕੋਈ ਐਂਟਰੀ ਨਹੀਂ। ਹੇਠਾਂ ਦੇ ਬਟਨ ਵਰਤੋ।'],
 enterAmount:['Enter an amount','रकम लिखें','ਰਕਮ ਲਿਖੋ'],
+badAmount:['Check the amount: it must be more than ₹0','रकम देखें: ₹0 से ज़्यादा होनी चाहिए','ਰਕਮ ਦੇਖੋ: ₹0 ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ'],
+noMinusGot:['No minus needed. “Got payment” already takes it off what they owe.','माइनस की ज़रूरत नहीं। “पैसे मिले” अपने-आप उधार से घटा देता है।','ਮਾਈਨਸ ਦੀ ਲੋੜ ਨਹੀਂ। “ਪੈਸੇ ਮਿਲੇ” ਆਪਣੇ-ਆਪ ਉਧਾਰ ਵਿੱਚੋਂ ਘਟਾ ਦਿੰਦਾ ਹੈ।'],
+noMinusGave:['No minus needed. Just type the amount.','माइनस की ज़रूरत नहीं। बस रकम लिखें।','ਮਾਈਨਸ ਦੀ ਲੋੜ ਨਹੀਂ। ਬਸ ਰਕਮ ਲਿਖੋ।'],
 saved:['Saved','सेव हो गया','ਸੇਵ ਹੋ ਗਿਆ'],
 deleted:['Deleted','हटा दिया','ਹਟਾ ਦਿੱਤਾ'],
 delEntryQ:['Delete this entry?','यह एंट्री हटाएँ?','ਇਹ ਐਂਟਰੀ ਹਟਾਓ?'],
@@ -1074,8 +1077,11 @@ function entryForm(c,t,ent,pre){
         el.className='after '+(!b?'zero':o>0?'due':'got');
       };
       const OPS=/[+\-−×x*÷/]$/i;
+      let minusUntil=0;
       const preview=()=>{
+        if(/^\s*[-−]/.test(amt.value)){amt.value=amt.value.replace(/^\s*[-−]+/,'');minusUntil=Date.now()+5000}
         const v=amt.value.trim();out.className='calc';
+        if(Date.now()<minusUntil&&!/[+\-−×x*÷/]/i.test(v)){out.textContent=T(tt==='got'?'noMinusGot':'noMinusGave');out.className='calc warn';afterLine();return}
         if(!v){out.textContent=T('calcHint');afterLine();return}
         if(/[+\-−×x*÷/]/i.test(v.replace(/^-/,''))){
           if(OPS.test(v)){const r=safeCalc(v.slice(0,-1));out.innerHTML=(isFinite(r)&&r>0?'= <b>'+rupees(Math.round(r*100))+'</b> · ':'')+T('calcMore')}
@@ -1090,7 +1096,7 @@ function entryForm(c,t,ent,pre){
         const op=b.dataset.op,v=amt.value.trim();
         if(op==='back')amt.value=v.slice(0,-1);
         else if(op==='clear')amt.value='';
-        else if(!v){if(op==='−')amt.value='−'}            // a sum can't start with + × ÷
+        else if(!v){}                                      // a sum can't start with a sign
         else amt.value=OPS.test(v)?v.slice(0,-1)+op:v+op; // pressing a second sign replaces the first
         preview();amt.focus();
       };
@@ -1103,7 +1109,8 @@ function entryForm(c,t,ent,pre){
       $('eCancel').onclick=closeSheet;
       const submit=()=>{
         const v=safeCalc(amt.value),paise=Math.round(v*100);
-        if(!(paise>0)||paise>1e11)return toast(T('enterAmount'));
+        if(!amt.value.trim())return toast(T('enterAmount'));
+        if(!(paise>0)||paise>1e11)return toast(T('badAmount'));
         if(k==='c'&&c.limit&&tt==='gave'){
           const after=balance(c.id)-(ent?(ent.t==='gave'?ent.amt:-ent.amt):0)+paise;
           if(after>c.limit&&!confirm(T('overLimitQ',{name:c.name,amt:rupees(after),lim:rupees(c.limit)})))return;
